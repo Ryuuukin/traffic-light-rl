@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Light RL Demo</title>
+<meta name="description" content="Demo of reinforcement-learning traffic lights at Abay Ave x Seifullin Ave, Almaty: SUMO recordings of five controllers on identical traffic, and a mini-model you can train in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='1' width='14' height='30' rx='5' fill='%230a1220'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23f26b6b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fdb05a'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%234cdb94'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="lamp"><i style="background:#f26b6b"></i><i style="background:#fdb05a"></i><i style="background:#4cdb94"></i></span>Traffic Light RL</a>
+    <div class="nav-links"><a href="#sumo">SUMO replay</a><a href="#how">How it works</a><a href="#demo">Try it yourself</a></div>
+  </div>
+</nav>
+
+<header class="hero hero-tight" id="top">
+  <div class="wrap">
+    <div class="kicker">SIS team project · Live demo</div>
+    <h1>Smart traffic lights at Abay × Seifullin</h1>
+    <p class="lead">Five signal controllers, two of them reinforcement-learning agents, run on the same traffic at one of Almaty’s busiest intersections, simulated vehicle by vehicle in SUMO.</p>
+    <div class="team">Omar Zhaniya · Kineshova Aruzhan</div>
+  </div>
+</header>
+
+<section class="block" id="sumo">
+  <div class="wrap">
+    <div class="controls-bar">
+      <div><div class="ctl-label">Traffic</div><div class="seg-row" id="scenSeg" role="group" aria-label="Traffic scenario"></div></div>
+    </div>
+    <div id="stage" class="stage-grid">
+      <div class="side">
+        <header><span class="dot" id="dotL"></span><select id="selL" aria-label="Left controller"></select><small>waiting now <b id="nowL">–</b></small></header>
+        <canvas id="cvL" aria-label="SUMO recording, left controller"></canvas>
+        <p class="side-desc" id="descL"></p>
+        <dl class="kpis"><div><dt>Avg wait, this hour</dt><dd id="waitL">–</dd></div><div><dt>Vehicles / h</dt><dd id="thrL">–</dd></div><div><dt>Stops / vehicle</dt><dd id="stopsL">–</dd></div><div><dt>Avg wait, 10 test seeds</dt><dd id="tenL">–</dd></div></dl>
+      </div>
+      <div class="side">
+        <header><span class="dot" id="dotR"></span><select id="selR" aria-label="Right controller"></select><small>waiting now <b id="nowR">–</b></small></header>
+        <canvas id="cvR" aria-label="SUMO recording, right controller"></canvas>
+        <p class="side-desc" id="descR"></p>
+        <dl class="kpis"><div><dt>Avg wait, this hour</dt><dd id="waitR">–</dd></div><div><dt>Vehicles / h</dt><dd id="thrR">–</dd></div><div><dt>Stops / vehicle</dt><dd id="stopsR">–</dd></div><div><dt>Avg wait, 10 test seeds</dt><dd id="tenR">–</dd></div></dl>
+      </div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <div class="player">
+      <button class="btn sm" id="play">Pause</button>
+      <div class="speed" id="speedSeg" role="group" aria-label="Playback speed"><button data-s="1">1×</button><button data-s="4" aria-pressed="true">4×</button><button data-s="10">10×</button></div>
+      <input type="range" id="seek" min="0" max="299" value="0" aria-label="Position in the recording">
+      <span class="clock" id="clock">15:00</span>
+    </div>
+    <div class="spark-wrap"><div class="ctl-label">Vehicles waiting, both sides</div><canvas id="spark" aria-label="Number of waiting vehicles over the five minutes for both controllers"></canvas></div>
+    <div class="key"><span><i style="background:#fdb05a"></i>stopped</span><span><i style="background:#d6dee9"></i>moving</span><span><i style="background:#7fb2ff"></i>bus</span><span><i style="background:#33405e"></i>bus lane</span><span><i style="background:#4cdb94"></i>signal at stop line</span></div>
+    <p class="fine">Recorded from SUMO: minutes 15–20 of a simulated hour, test seed 10001, identical vehicles on both sides. Hour figures are for this seed; the “10 test seeds” figure is the benchmark average. RL agents: Q-learning with queue levels 0 / 1–5 / 6–15 / 16+, DQN training run 1.</p>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Observe, act, learn — every second</h2>
+    <div class="rule"></div>
+    <div class="cards">
+      <div class="card accent" style="--c:#5aa7f5"><h3>Observe</h3><p>Lane detectors count the queue on all 14 approach lanes; the agent also knows the current phase and how long it has been green.</p></div>
+      <div class="card accent" style="--c:var(--amber)"><h3>Act</h3><p>Keep the green phase, or move to the next phase that has waiting cars. Minimum green 10 s, maximum 60 s, yellow + all-red on every change.</p></div>
+      <div class="card accent" style="--c:var(--green)"><h3>Learn</h3><p>Reward = minus the number of waiting vehicles. Over hundreds of simulated hours the agent learns which choice keeps queues short.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO -->
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="kicker">Try it yourself</div>
+    <h2>Train an agent in your browser</h2>
+    <div class="rule"></div>
+    <p class="intro">SUMO cannot run inside a web page, so this section uses a simplified model written in JavaScript: one lane per approach, two phases, no turns. The same ideas (state, action, reward, baselines) run live here, and you can train both agents yourself. Orange cars wait at a red light; blue cars are queued on green.</p>
+    <div class="demo">
+      <div class="canvas-card"><canvas id="sim" width="640" height="640" aria-label="Animated intersection simulation"></canvas></div>
+      <div class="panel">
+        <h3>Controller</h3>
+        <div class="seg" id="ctrlSeg">
+          <button data-c="fixed" aria-pressed="false"><span class="k" style="background:var(--c-fixed)"></span><span>Fixed-time<small>Webster plan</small></span></button>
+          <button data-c="rule" aria-pressed="false"><span class="k" style="background:var(--c-rule)"></span><span>Rule-based<small>Actuated</small></span></button>
+          <button data-c="q" aria-pressed="true"><span class="k" style="background:var(--c-q)"></span><span>Q-learning<small id="qLbl">training…</small></span></button>
+          <button data-c="dqn" aria-pressed="false" disabled><span class="k" style="background:var(--c-dqn)"></span><span>DQN<small id="dqnLbl">train it below</small></span></button>
+        </div>
+        <h3>Traffic scenario</h3>
+        <select id="scenSel" aria-label="Traffic scenario"></select>
+        <h3>Playback</h3>
+        <div class="row">
+          <button class="btn sm" id="playBtn">Pause</button>
+          <button class="btn sm" id="resetBtn">Restart</button>
+          <div class="speed" id="speedSeg" role="group" aria-label="Speed">
+            <button data-s="1">1×</button><button data-s="5" aria-pressed="true">5×</button><button data-s="20">20×</button><button data-s="60">60×</button>
+          </div>
+        </div>
+        <h3>Live metrics</h3>
+        <div class="stats">
+          <div class="stat"><div class="v" id="mTime">0:00</div><div class="l">Simulated time (of 60:00)</div></div>
+          <div class="stat"><div class="v" id="mWait">0.0 s</div><div class="l">Average waiting time</div></div>
+          <div class="stat"><div class="v" id="mQueue">0</div><div class="l">Vehicles waiting now</div></div>
+          <div class="stat"><div class="v" id="mThr">0</div><div class="l">Vehicles served</div></div>
+        </div>
+        <div class="decision" id="decision"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="block" id="train">
+  <div class="wrap">
+    <div class="kicker">Mini-model · training</div>
+    <h2>Train the agents in your browser</h2>
+    <div class="rule"></div>
+    <p class="intro">Agents train on low, medium, peak and unbalanced traffic. Every few episodes they are scored on separate validation seeds, and the best version is kept. The dashed lines show the two baselines on the same validation traffic. Lower is better.</p>
+    <div class="train-grid">
+      <div class="train-card">
+        <header><h3><span class="k" style="background:var(--c-q)"></span>Q-learning</h3><button class="btn sm" id="trainQ">Retrain</button></header>
+        <div class="meta">3,000 episodes × 1 h · about 2–5 seconds</div>
+        <div class="progress"><i id="qProg"></i></div>
+        <div class="status" id="qStatus">Waiting…</div>
+        <div class="status" style="margin-top:10px;color:var(--text)">Average waiting time on validation traffic (s) · lower is better</div>
+        <div class="chart" id="qChart"></div>
+      </div>
+      <div class="train-card">
+        <header><h3><span class="k" style="background:var(--c-dqn)"></span>Deep Q-Network</h3><button class="btn sm primary" id="trainDQN">Train DQN</button></header>
+        <div class="meta">150 episodes × 30 min · about 20–60 seconds</div>
+        <div class="progress"><i id="dqnProg" style="background:var(--c-dqn)"></i></div>
+        <div class="status" id="dqnStatus">Not trained yet.</div>
+        <div class="status" style="margin-top:10px;color:var(--text)">Average waiting time on validation traffic (s) · lower is better</div>
+        <div class="chart" id="dqnChart"><div class="empty">Press “Train DQN” to start.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="block" id="mini-results">
+  <div class="wrap">
+    <div class="kicker">Mini-model · evaluation</div>
+    <h2>Mini-model benchmark</h2>
+    <div class="rule"></div>
+    <p class="intro">Every controller runs one simulated hour on each of 5 scenarios with 10 random seeds that were never used in training or validation. The held-out scenario (a rush hour that moves from N–S to E–W) is a demand pattern the agents never saw. Bars show the mean; whiskers show ± one standard deviation.</p>
+    <div class="bench-card">
+      <div class="bench-head">
+        <div class="row">
+          <button class="btn primary sm" id="benchBtn">Run benchmark</button>
+          <span class="status" id="benchStatus"></span>
+        </div>
+        <div class="row"><label for="metricSel" class="status" style="min-height:0">Metric</label>
+          <select id="metricSel">
+            <option value="avgWait">Average waiting time (s)</option>
+            <option value="avgQueue">Average queue (vehicles)</option>
+            <option value="throughput">Throughput (vehicles / h)</option>
+            <option value="stopRate">Share of vehicles that stopped</option>
+          </select>
+        </div>
+      </div>
+      <div class="legend" id="benchLegend"></div>
+      <div class="chart" id="benchChart"><div class="empty">Run the benchmark to see results. DQN is included once it is trained.</div></div>
+      <div class="table-wrap" id="benchTable"></div>
+      <div class="summary" id="benchSummary"></div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">SIS team project · Omar Zhaniya, Kineshova Aruzhan · SUMO code, trained models and results are in the <code>sumo/</code> folder of this repository.</div>
+</footer>
+
+<script src="js/sim.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script src="js/replay.js"></script>
+</body>
+</html>
