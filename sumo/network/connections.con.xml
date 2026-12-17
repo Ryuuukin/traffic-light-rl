@@ -1,0 +1,22 @@
+<connections>
+  <connection from="W2C" fromLane="0" to="C2E" toLane="0"/>
+  <connection from="W2C" fromLane="0" to="C2S" toLane="0"/>
+  <connection from="W2C" fromLane="1" to="C2E" toLane="1"/>
+  <connection from="W2C" fromLane="1" to="C2S" toLane="0"/>
+  <connection from="W2C" fromLane="2" to="C2E" toLane="2"/>
+  <connection from="W2C" fromLane="3" to="C2N" toLane="2"/>
+  <connection from="E2C" fromLane="0" to="C2W" toLane="0"/>
+  <connection from="E2C" fromLane="0" to="C2N" toLane="0"/>
+  <connection from="E2C" fromLane="1" to="C2W" toLane="1"/>
+  <connection from="E2C" fromLane="1" to="C2N" toLane="0"/>
+  <connection from="E2C" fromLane="2" to="C2W" toLane="2"/>
+  <connection from="E2C" fromLane="3" to="C2S" toLane="2"/>
+  <connection from="N2C" fromLane="0" to="C2S" toLane="0"/>
+  <connection from="N2C" fromLane="0" to="C2W" toLane="1"/>
+  <connection from="N2C" fromLane="1" to="C2S" toLane="1"/>
+  <connection from="N2C" fromLane="2" to="C2E" toLane="3"/>
+  <connection from="S2C" fromLane="0" to="C2N" toLane="0"/>
+  <connection from="S2C" fromLane="0" to="C2E" toLane="1"/>
+  <connection from="S2C" fromLane="1" to="C2N" toLane="1"/>
+  <connection from="S2C" fromLane="2" to="C2W" toLane="3"/>
+</connections>

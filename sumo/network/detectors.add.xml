@@ -1,0 +1,30 @@
+<additional>
+  <laneAreaDetector id="q_W2C_0" lane="W2C_0" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_W2C_0" lane="W2C_0" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_W2C_1" lane="W2C_1" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_W2C_1" lane="W2C_1" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_W2C_2" lane="W2C_2" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_W2C_2" lane="W2C_2" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_W2C_3" lane="W2C_3" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_W2C_3" lane="W2C_3" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_E2C_0" lane="E2C_0" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_E2C_0" lane="E2C_0" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_E2C_1" lane="E2C_1" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_E2C_1" lane="E2C_1" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_E2C_2" lane="E2C_2" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_E2C_2" lane="E2C_2" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_E2C_3" lane="E2C_3" pos="5.00" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_E2C_3" lane="E2C_3" pos="356.40" endPos="386.30" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_N2C_0" lane="N2C_0" pos="5.00" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_N2C_0" lane="N2C_0" pos="353.20" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_N2C_1" lane="N2C_1" pos="5.00" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_N2C_1" lane="N2C_1" pos="353.20" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_N2C_2" lane="N2C_2" pos="5.00" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_N2C_2" lane="N2C_2" pos="353.20" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_S2C_0" lane="S2C_0" pos="5.00" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_S2C_0" lane="S2C_0" pos="353.20" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_S2C_1" lane="S2C_1" pos="5.00" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_S2C_1" lane="S2C_1" pos="353.20" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="q_S2C_2" lane="S2C_2" pos="5.00" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+  <laneAreaDetector id="g_S2C_2" lane="S2C_2" pos="353.20" endPos="383.10" freq="3600" file="NUL" friendlyPos="true"/>
+</additional>

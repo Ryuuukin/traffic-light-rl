@@ -1,0 +1,1429 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>:root {
+  color-scheme: dark;
+  --bg: #0f1b2e;
+  --bg-2: #13223a;
+  --card: #172a43;
+  --card-2: #1c3150;
+  --border: #24395a;
+  --text: #f4f7fb;
+  --muted: #a9b6c9;
+  --dim: #7f8da3;
+  --teal: #2ed3b7;
+  --red: #f26b6b;
+  --amber: #fdb05a;
+  --green: #4cdb94;
+  /* chart series (validated on the dark surface) */
+  --c-fixed: #4b93e0;
+  --c-rule: #d9822a;
+  --c-q: #1fae96;
+  --c-dqn: #9479ec;
+  --radius: 18px;
+  --maxw: 1120px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, select, input { font: inherit; color: inherit; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(15, 27, 46, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--text); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand .lamp { display: inline-flex; flex-direction: column; gap: 2px; padding: 3px; background: #0a1220; border-radius: 6px; border: 1px solid var(--border); }
+.brand .lamp i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.nav-links { display: flex; gap: 22px; font-size: 14px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--text); text-decoration: none; }
+
+/* hero */
+.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); background: radial-gradient(900px 400px at 85% 0%, rgba(46, 211, 183, .08), transparent 70%); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--teal); text-transform: uppercase; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -.02em; margin: 14px 0 18px; max-width: 820px; }
+.hero p.lead { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 760px; }
+.hero .team { margin-top: 22px; font-weight: 600; }
+.hero .cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.hero .note { margin-top: 26px; font-size: 13.5px; color: var(--dim); max-width: 760px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--card); padding: 10px 18px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--text); transition: background .15s, border-color .15s; }
+.btn:hover { background: var(--card-2); text-decoration: none; }
+.btn.primary { background: var(--teal); color: #08201b; border-color: var(--teal); }
+.btn.primary:hover { background: #4fe0c7; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.sm { padding: 7px 13px; font-size: 14px; border-radius: 10px; }
+
+/* sections */
+section.block { padding: 72px 0; border-bottom: 1px solid var(--border); }
+section.block h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.01em; margin: 10px 0 10px; }
+section.block .intro { color: var(--muted); max-width: 760px; margin-bottom: 32px; font-size: 17px; }
+.rule { width: 90px; height: 4px; background: var(--teal); border-radius: 3px; margin: 14px 0 22px; }
+
+.cards { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px 22px 28px; position: relative; }
+.card.accent::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px; border-radius: 3px; background: var(--c, var(--teal)); }
+.card h3 { font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: var(--c, var(--teal)); margin-bottom: 8px; }
+.card p { font-size: 16px; }
+.card .sub { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+.card ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
+.card ul li { margin: 3px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.rq { display: flex; gap: 14px; align-items: flex-start; margin: 14px 0; }
+.rq .tag { flex: 0 0 auto; background: var(--teal); color: #08201b; font-weight: 700; font-size: 13px; border-radius: 7px; padding: 3px 8px; margin-top: 3px; }
+.rq p { font-size: clamp(17px, 2vw, 21px); font-weight: 600; }
+
+.strip { border: 1px solid var(--border); border-radius: 14px; padding: 14px 20px; color: var(--muted); font-size: 15px; margin-top: 18px; }
+.strip b { color: var(--text); }
+.cite { color: var(--dim); font-size: .85em; font-weight: 500; }
+
+/* demo */
+.demo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.canvas-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.canvas-card canvas { width: 100%; height: auto; display: block; border-radius: 12px; aspect-ratio: 1 / 1; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+.panel h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
+.panel h3:not(:first-child) { margin-top: 20px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg button { border: 1px solid var(--border); background: var(--bg-2); border-radius: 10px; padding: 9px 10px; text-align: left; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.seg button .k { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
+.seg button small { display: block; font-weight: 500; color: var(--dim); font-size: 12px; }
+.seg button[aria-pressed="true"] { border-color: var(--teal); background: rgba(46, 211, 183, .1); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+select { width: 100%; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.speed { display: flex; gap: 6px; }
+.speed button { border: 1px solid var(--border); background: var(--bg-2); border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; font-weight: 600; }
+.speed button[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.stat .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 12.5px; color: var(--muted); }
+.decision { font-size: 14px; color: var(--muted); margin-top: 12px; min-height: 42px; }
+.decision b { color: var(--text); }
+
+/* training */
+.train-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.train-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+.train-card header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.train-card h3 { font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.train-card h3 .k { width: 12px; height: 12px; border-radius: 3px; }
+.train-card .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.progress { height: 6px; background: var(--bg-2); border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .2s; }
+.status { font-size: 13.5px; color: var(--muted); min-height: 20px; font-variant-numeric: tabular-nums; }
+
+/* charts */
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .axis text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .grid line { stroke: #22385a; stroke-width: 1; }
+.chart .ref text { font-size: 12px; fill: var(--muted); }
+.tip { position: absolute; pointer-events: none; background: #0a1322; border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; font-size: 13px; min-width: 130px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); opacity: 0; transition: opacity .1s; z-index: 5; }
+.tip .t { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.tip .r span:first-child { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.tip .r .ln { width: 12px; height: 2px; border-radius: 1px; display: inline-block; }
+.tip .r b { font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin: 6px 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.empty { color: var(--dim); font-size: 14px; padding: 40px 0; text-align: center; border: 1px dashed var(--border); border-radius: 12px; }
+
+/* benchmark */
+.bench-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.bench-head .row select { width: auto; }
+.bench-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+.table-wrap { overflow-x: auto; margin-top: 18px; }
+table.res { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 620px; }
+table.res th, table.res td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+table.res th:first-child, table.res td:first-child { text-align: left; }
+table.res th { color: var(--muted); font-weight: 600; font-size: 13px; }
+table.res td .d { display: block; font-size: 12.5px; color: var(--dim); }
+table.res td.best { color: var(--teal); font-weight: 700; }
+.summary { margin-top: 18px; font-size: 16px; }
+.summary li { margin: 6px 0 6px 18px; }
+
+/* checks */
+.checks { display: grid; gap: 10px; }
+.check { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+.check .badge { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; margin-top: 2px; }
+.check .badge.pass { background: rgba(76, 219, 148, .15); color: var(--green); }
+.check .badge.fail { background: rgba(242, 107, 107, .15); color: var(--red); }
+.check .badge.run { background: rgba(169, 182, 201, .12); color: var(--muted); }
+.check p { font-size: 15px; }
+.check small { color: var(--muted); display: block; font-size: 13.5px; }
+
+/* timeline */
+.timeline { display: grid; gap: 14px; }
+.stage { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; display: grid; grid-template-columns: 170px 1fr; gap: 18px; }
+.stage .when { font-weight: 700; color: var(--c, var(--teal)); }
+.stage .when small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
+.stage ul { padding-left: 18px; color: var(--muted); }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: 2px; }
+.pill.done { background: rgba(76, 219, 148, .15); color: var(--green); }
+.pill.next { background: rgba(253, 176, 90, .15); color: var(--amber); }
+
+/* references */
+ol.refs { padding-left: 0; list-style: none; columns: 2; column-gap: 40px; }
+ol.refs li { break-inside: avoid; display: flex; gap: 10px; margin-bottom: 14px; font-size: 14.5px; color: var(--text); }
+ol.refs li .n { color: var(--teal); font-weight: 700; flex: 0 0 30px; }
+ol.refs li a { color: var(--muted); font-size: 13px; word-break: break-all; }
+
+footer { padding: 36px 0 48px; color: var(--dim); font-size: 13.5px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+@media (max-width: 900px) {
+  .demo, .train-grid, .grid-2 { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .stage { grid-template-columns: 1fr; gap: 8px; }
+  ol.refs { columns: 1; }
+  .nav-links { display: none; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  section.block { padding: 52px 0; }
+  .hero { padding: 48px 0 40px; }
+}
+
+/* ---------- SUMO experiment ---------- */
+.badge-line { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.tag-chip { font-size: 13px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--card); }
+.layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.layout-svg svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+.phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.phase { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; gap: 12px; align-items: center; }
+.phase svg { width: 72px; height: 72px; flex: 0 0 auto; border-radius: 8px; }
+.phase figcaption { font-size: 13.5px; color: var(--muted); }
+.phase figcaption b { display: block; color: var(--text); font-size: 14px; }
+.facts { margin-top: 16px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.facts li { margin: 4px 0; }
+.facts b { color: var(--text); font-weight: 600; }
+.assume { margin-top: 14px; font-size: 13.5px; color: var(--dim); border-left: 3px solid var(--amber); padding: 4px 0 4px 12px; }
+.replay-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.replay-side { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.replay-side header { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 10px; font-weight: 700; }
+.replay-side header span { display: inline-flex; align-items: center; gap: 8px; }
+.replay-side header i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.replay-side header small { color: var(--muted); font-weight: 500; font-size: 13px; }
+.replay-side header small b { color: var(--text); font-variant-numeric: tabular-nums; }
+.replay-side canvas { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 12px; }
+.replay-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.replay-bar input[type=range] { flex: 1 1 200px; accent-color: var(--teal); }
+.replay-bar .clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; min-width: 46px; }
+.key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 14px; height: 6px; border-radius: 2px; display: inline-block; }
+.curves { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.code { background: #0a1322; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; color: #cfe3ff; overflow-x: auto; white-space: pre; }
+.subhead { font-size: 20px; margin: 40px 0 6px; }
+.subintro { color: var(--muted); max-width: 760px; margin-bottom: 18px; }
+@media (max-width: 900px) {
+  .layout-grid, .replay-grid, .curves { grid-template-columns: 1fr; }
+}
+
+/* ---------- demo page ---------- */
+.hero-tight { padding: 34px 0 26px; }
+.hero-tight h1 { font-size: clamp(28px, 4vw, 40px); margin-top: 10px; }
+.hero-tight p.lead { font-size: clamp(16px, 1.8vw, 19px); }
+.hero-tight .team { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+.hero-tight h1 { margin-bottom: 12px; }
+#sumo { padding-top: 36px; }
+.controls-bar { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 16px; }
+.ctl-label { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.seg-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg-row button { border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; }
+.seg-row button[aria-pressed="true"] { border-color: var(--teal); background: rgba(46, 211, 183, .12); color: var(--teal); }
+.stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; transition: opacity .2s; }
+.stage-grid.loading { opacity: .5; }
+.side { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.side header { display: flex; align-items: center; gap: 10px; padding: 2px 4px 10px; }
+.side header .dot { width: 12px; height: 12px; border-radius: 4px; flex: 0 0 auto; }
+.side header select { width: auto; flex: 1 1 auto; max-width: 200px; font-weight: 700; padding: 7px 10px; }
+.side header small { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.side header small b { color: var(--text); font-variant-numeric: tabular-nums; font-size: 15px; }
+.side canvas { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 12px; }
+.side-desc { color: var(--muted); font-size: 13.5px; margin: 8px 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 2px; }
+.kpis div { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.kpis dt { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.kpis dd { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.verdict { margin: 16px 0 0; font-size: 16px; color: var(--muted); border-left: 3px solid var(--border); padding: 4px 0 4px 12px; }
+.verdict b { color: var(--text); }
+.verdict.good { border-left-color: var(--green); }
+.verdict.good b { color: var(--green); }
+.verdict.bad { border-left-color: var(--red); }
+.verdict.bad b { color: var(--red); }
+.player { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.player input[type=range] { flex: 1 1 200px; accent-color: var(--teal); }
+.player .clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; min-width: 46px; }
+.spark-wrap { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 8px; }
+#spark { width: 100%; height: 120px; display: block; }
+.fine { font-size: 13px; color: var(--dim); margin-top: 14px; max-width: 900px; }
+@media (max-width: 900px) {
+  .stage-grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+body{background:#0f1b2e}
+section.block{padding:28px 0;border-bottom:1px solid var(--border)}
+.wrap{max-width:none;padding:0 4px}
+</style></head><body><!-- LIVE DEMO -->
+<section class="block" id="demo">
+  <div class="wrap">
+    <div class="kicker">Try it yourself</div>
+    <h2>Train an agent in your browser</h2>
+    <div class="rule"></div>
+    <p class="intro">SUMO cannot run inside a web page, so this section uses a simplified model written in JavaScript: one lane per approach, two phases, no turns. The same ideas (state, action, reward, baselines) run live here, and you can train both agents yourself. Orange cars wait at a red light; blue cars are queued on green.</p>
+    <div class="demo">
+      <div class="canvas-card"><canvas id="sim" width="640" height="640" aria-label="Animated intersection simulation"></canvas></div>
+      <div class="panel">
+        <h3>Controller</h3>
+        <div class="seg" id="ctrlSeg">
+          <button data-c="fixed" aria-pressed="false"><span class="k" style="background:var(--c-fixed)"></span><span>Fixed-time<small>Webster plan</small></span></button>
+          <button data-c="rule" aria-pressed="false"><span class="k" style="background:var(--c-rule)"></span><span>Rule-based<small>Actuated</small></span></button>
+          <button data-c="q" aria-pressed="true"><span class="k" style="background:var(--c-q)"></span><span>Q-learning<small id="qLbl">training…</small></span></button>
+          <button data-c="dqn" aria-pressed="false" disabled><span class="k" style="background:var(--c-dqn)"></span><span>DQN<small id="dqnLbl">train it below</small></span></button>
+        </div>
+        <h3>Traffic scenario</h3>
+        <select id="scenSel" aria-label="Traffic scenario"></select>
+        <h3>Playback</h3>
+        <div class="row">
+          <button class="btn sm" id="playBtn">Pause</button>
+          <button class="btn sm" id="resetBtn">Restart</button>
+          <div class="speed" id="speedSeg" role="group" aria-label="Speed">
+            <button data-s="1">1×</button><button data-s="5" aria-pressed="true">5×</button><button data-s="20">20×</button><button data-s="60">60×</button>
+          </div>
+        </div>
+        <h3>Live metrics</h3>
+        <div class="stats">
+          <div class="stat"><div class="v" id="mTime">0:00</div><div class="l">Simulated time (of 60:00)</div></div>
+          <div class="stat"><div class="v" id="mWait">0.0 s</div><div class="l">Average waiting time</div></div>
+          <div class="stat"><div class="v" id="mQueue">0</div><div class="l">Vehicles waiting now</div></div>
+          <div class="stat"><div class="v" id="mThr">0</div><div class="l">Vehicles served</div></div>
+        </div>
+        <div class="decision" id="decision"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="block" id="train">
+  <div class="wrap">
+    <div class="kicker">Mini-model · training</div>
+    <h2>Train the agents in your browser</h2>
+    <div class="rule"></div>
+    <p class="intro">Agents train on low, medium, peak and unbalanced traffic. Every few episodes they are scored on separate validation seeds, and the best version is kept. The dashed lines show the two baselines on the same validation traffic. Lower is better.</p>
+    <div class="train-grid">
+      <div class="train-card">
+        <header><h3><span class="k" style="background:var(--c-q)"></span>Q-learning</h3><button class="btn sm" id="trainQ">Retrain</button></header>
+        <div class="meta">3,000 episodes × 1 h · about 2–5 seconds</div>
+        <div class="progress"><i id="qProg"></i></div>
+        <div class="status" id="qStatus">Waiting…</div>
+        <div class="status" style="margin-top:10px;color:var(--text)">Average waiting time on validation traffic (s) · lower is better</div>
+        <div class="chart" id="qChart"></div>
+      </div>
+      <div class="train-card">
+        <header><h3><span class="k" style="background:var(--c-dqn)"></span>Deep Q-Network</h3><button class="btn sm primary" id="trainDQN">Train DQN</button></header>
+        <div class="meta">150 episodes × 30 min · about 20–60 seconds</div>
+        <div class="progress"><i id="dqnProg" style="background:var(--c-dqn)"></i></div>
+        <div class="status" id="dqnStatus">Not trained yet.</div>
+        <div class="status" style="margin-top:10px;color:var(--text)">Average waiting time on validation traffic (s) · lower is better</div>
+        <div class="chart" id="dqnChart"><div class="empty">Press “Train DQN” to start.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="block" id="mini-results">
+  <div class="wrap">
+    <div class="kicker">Mini-model · evaluation</div>
+    <h2>Mini-model benchmark</h2>
+    <div class="rule"></div>
+    <p class="intro">Every controller runs one simulated hour on each of 5 scenarios with 10 random seeds that were never used in training or validation. The held-out scenario (a rush hour that moves from N–S to E–W) is a demand pattern the agents never saw. Bars show the mean; whiskers show ± one standard deviation.</p>
+    <div class="bench-card">
+      <div class="bench-head">
+        <div class="row">
+          <button class="btn primary sm" id="benchBtn">Run benchmark</button>
+          <span class="status" id="benchStatus"></span>
+        </div>
+        <div class="row"><label for="metricSel" class="status" style="min-height:0">Metric</label>
+          <select id="metricSel">
+            <option value="avgWait">Average waiting time (s)</option>
+            <option value="avgQueue">Average queue (vehicles)</option>
+            <option value="throughput">Throughput (vehicles / h)</option>
+            <option value="stopRate">Share of vehicles that stopped</option>
+          </select>
+        </div>
+      </div>
+      <div class="legend" id="benchLegend"></div>
+      <div class="chart" id="benchChart"><div class="empty">Run the benchmark to see results. DQN is included once it is trained.</div></div>
+      <div class="table-wrap" id="benchTable"></div>
+      <div class="summary" id="benchSummary"></div>
+    </div>
+  </div>
+</section>
+
+
+<script>/* Traffic-light RL: simulation engine, baselines and agents.
+ * Runs in the browser (window.TrafficRL) and in Node (module.exports).
+ * One 4-way intersection, one lane per approach, two signal phases:
+ *   phase 0 = North-South green, phase 1 = East-West green.
+ * Time step = 1 second.
+ */
+(function (root) {
+  'use strict';
+
+  // ---------- Random numbers (seeded, so every controller sees the same traffic) ----------
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function poisson(lambda, rng) {
+    const L = Math.exp(-lambda);
+    let k = 0, p = 1;
+    do { k++; p *= rng(); } while (p > L);
+    return k - 1;
+  }
+
+  // ---------- Configuration ----------
+  const CFG = {
+    satFlow: 0.5,       // vehicles per second per lane while green (1 car every 2 s)
+    startupLost: 2,     // seconds at the start of green before the first car moves
+    yellow: 3,          // seconds
+    allRed: 2,          // seconds
+    minGreen: 10,       // seconds
+    maxGreen: 60,       // seconds
+    episodeLen: 3600,   // seconds (1 simulated hour)
+    gamma: 0.99,        // discount per second
+    rewardScale: 0.1
+  };
+  const LANES = ['N', 'S', 'E', 'W'];
+  const PHASE_LANES = [[0, 1], [2, 3]];
+
+  // Arrival rates in vehicles per second for [N, S, E, W]
+  const SCENARIOS = {
+    low:        { name: 'Low traffic',        short: 'Low',        rate: () => [0.06, 0.06, 0.06, 0.06] },
+    medium:     { name: 'Medium traffic',     short: 'Medium',     rate: () => [0.11, 0.11, 0.11, 0.11] },
+    peak:       { name: 'Peak traffic',       short: 'Peak',       rate: () => [0.16, 0.16, 0.16, 0.16] },
+    unbalanced: { name: 'Unbalanced (N–S heavy)', short: 'Unbalanced', rate: () => [0.22, 0.22, 0.06, 0.06] },
+    heldout:    { name: 'Held-out: shifting rush hour', short: 'Held-out', heldOut: true,
+      // N–S peak early in the hour, E–W peak late. Never used in training.
+      rate: (t, T) => {
+        const x = t / T;
+        const ns = 0.05 + 0.17 * Math.exp(-Math.pow((x - 0.3) / 0.15, 2));
+        const ew = 0.05 + 0.17 * Math.exp(-Math.pow((x - 0.7) / 0.15, 2));
+        return [ns, ns, ew, ew];
+      } }
+  };
+  const TRAIN_SCENARIOS = ['low', 'medium', 'peak', 'unbalanced'];
+  const EVAL_SCENARIOS = ['low', 'medium', 'peak', 'unbalanced', 'heldout'];
+
+  function meanRates(key, T) {
+    const sc = SCENARIOS[key], acc = [0, 0, 0, 0];
+    for (let t = 0; t < T; t += 10) { const r = sc.rate(t, T); for (let i = 0; i < 4; i++) acc[i] += r[i]; }
+    const n = Math.ceil(T / 10);
+    return acc.map(v => v / n);
+  }
+
+  // ---------- Environment ----------
+  class Intersection {
+    constructor(scenarioKey, seed, T) {
+      this.scenarioKey = scenarioKey;
+      this.sc = SCENARIOS[scenarioKey];
+      this.T = T || CFG.episodeLen;
+      this.seed = seed;
+      this.reset();
+    }
+    reset() {
+      this.rng = mulberry32(this.seed * 7919 + 17);
+      this.t = 0;
+      this.queues = [[], [], [], []];      // arrival time of each waiting vehicle
+      this.phase = 0;
+      this.mode = 'green';                 // 'green' | 'yellow' | 'allred'
+      this.modeTime = 0;
+      this.greenTime = 0;
+      this.credit = [0, 0, 0, 0];
+      this.arrived = 0; this.departed = 0; this.waitSum = 0; this.stops = 0;
+      this.queueIntegral = 0; this.switches = 0;
+      this.lastDepartures = [];            // lane indices that discharged this tick (for drawing)
+      this.lastArrivals = [0, 0, 0, 0];
+      return this;
+    }
+    queueLens() { return this.queues.map(q => q.length); }
+    totalQueue() { let s = 0; for (const q of this.queues) s += q.length; return s; }
+    done() { return this.t >= this.T; }
+    // Agent may choose only in green, after min green, before max green.
+    canDecide() { return this.mode === 'green' && this.greenTime >= CFG.minGreen && this.greenTime < CFG.maxGreen; }
+    forcedSwitch() { return this.mode === 'green' && this.greenTime >= CFG.maxGreen; }
+
+    // Advance one second. Returns the reward for this second.
+    tick(switchRequested) {
+      // 1) signal state machine
+      if (this.mode === 'green') {
+        if (switchRequested && this.greenTime >= CFG.minGreen) { this.mode = 'yellow'; this.modeTime = 0; this.switches++; }
+      } else if (this.mode === 'yellow' && this.modeTime >= CFG.yellow) {
+        this.mode = 'allred'; this.modeTime = 0;
+      } else if (this.mode === 'allred' && this.modeTime >= CFG.allRed) {
+        this.mode = 'green'; this.modeTime = 0; this.greenTime = 0; this.phase = 1 - this.phase;
+        this.credit = [0, 0, 0, 0];
+      }
+      // 2) arrivals (Poisson)
+      const rates = this.sc.rate(this.t, this.T);
+      for (let i = 0; i < 4; i++) {
+        const k = poisson(rates[i], this.rng);
+        this.lastArrivals[i] = k;
+        for (let j = 0; j < k; j++) this.queues[i].push(this.t);
+        this.arrived += k;
+      }
+      // 3) discharge at saturation flow, after start-up lost time
+      this.lastDepartures = [];
+      if (this.mode === 'green' && this.greenTime >= CFG.startupLost) {
+        for (const i of PHASE_LANES[this.phase]) {
+          this.credit[i] = Math.min(1, this.credit[i] + CFG.satFlow);
+          if (this.credit[i] >= 1 && this.queues[i].length) {
+            const at = this.queues[i].shift();
+            const w = this.t - at;
+            this.waitSum += w; this.departed++; if (w > 0) this.stops++;
+            this.credit[i] -= 1;
+            this.lastDepartures.push(i);
+          }
+        }
+      }
+      // 4) bookkeeping
+      const q = this.totalQueue();
+      this.queueIntegral += q;
+      if (this.mode === 'green') this.greenTime++;
+      this.modeTime++;
+      this.t++;
+      return -q * CFG.rewardScale;
+    }
+
+    metrics() {
+      let pendingWait = 0, pending = 0;
+      for (const q of this.queues) for (const at of q) { pendingWait += this.t - at; pending++; }
+      const n = this.departed + pending;
+      return {
+        avgWait: n ? (this.waitSum + pendingWait) / n : 0,           // seconds per vehicle
+        avgQueue: this.t ? this.queueIntegral / this.t : 0,          // vehicles
+        throughput: this.t ? this.departed * 3600 / this.t : 0,      // vehicles per hour
+        stopRate: this.departed ? this.stops / this.departed : 0,    // share of vehicles that stopped
+        switches: this.switches
+      };
+    }
+  }
+
+  // ---------- Baseline 1: fixed-time, tuned with Webster's method ----------
+  function websterPlan(key, T) {
+    const r = meanRates(key, T || CFG.episodeLen);
+    const y = PHASE_LANES.map(ls => Math.max(...ls.map(i => r[i])) / CFG.satFlow);
+    const Y = Math.min(0.9, y[0] + y[1]);
+    const L = 2 * (CFG.startupLost + CFG.yellow + CFG.allRed);
+    let C = (1.5 * L + 5) / (1 - Y);
+    C = Math.max(40, Math.min(150, C));
+    const greens = y.map(yi => {
+      const g = (C - L) * yi / (y[0] + y[1]);                     // effective green
+      return Math.round(Math.max(CFG.minGreen, Math.min(CFG.maxGreen, g + CFG.startupLost)));
+    });
+    return { cycle: Math.round(C), greens };
+  }
+  class FixedTime {
+    constructor(plan) { this.plan = plan; this.name = 'Fixed-time'; }
+    act(env) { return env.greenTime >= this.plan.greens[env.phase] ? 1 : 0; }
+  }
+
+  // ---------- Baseline 2: rule-based actuated control ----------
+  // Keep green while vehicles are still queued on the green approaches;
+  // switch as soon as the green queue is cleared and someone waits on red.
+  // Min/max green still apply (max green forces a switch).
+  class RuleBased {
+    constructor() { this.name = 'Rule-based'; }
+    act(env) {
+      const q = env.queueLens();
+      const g = PHASE_LANES[env.phase], r = PHASE_LANES[1 - env.phase];
+      return (q[g[0]] + q[g[1]] === 0 && q[r[0]] + q[r[1]] > 0) ? 1 : 0;
+    }
+  }
+
+  // ---------- Agent A: tabular Q-learning ----------
+  function qBin(n) { return n === 0 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3; }
+  function tBin(g) { return g < 20 ? 0 : g < 40 ? 1 : 2; }
+  const N_STATES = 4 * 4 * 4 * 4 * 2 * 3;   // 1536
+
+  class QLearningAgent {
+    constructor(opts) {
+      opts = opts || {};
+      this.name = 'Q-learning';
+      this.alpha = opts.alpha || 0.1;
+      this.pSwitch = opts.pSwitch !== undefined ? opts.pSwitch : 0.1;   // chance a random action is 'switch'
+      this.Q = new Float32Array(N_STATES * 2);
+      this.visits = new Uint32Array(N_STATES);
+      this.rng = mulberry32(opts.seed || 1);
+    }
+    stateOf(env) {
+      const q = env.queueLens();
+      return qBin(q[0]) + 4 * qBin(q[1]) + 16 * qBin(q[2]) + 64 * qBin(q[3]) + 256 * env.phase + 512 * tBin(env.greenTime);
+    }
+    greedy(s) { return this.Q[2 * s + 1] > this.Q[2 * s] ? 1 : 0; }
+    select(s, eps) { return this.rng() < eps ? (this.rng() < this.pSwitch ? 1 : 0) : this.greedy(s); }
+    learn(s, a, R, disc, s2) {
+      this.visits[s]++;
+      const target = R + disc * Math.max(this.Q[2 * s2], this.Q[2 * s2 + 1]);
+      this.Q[2 * s + a] += this.alpha * (target - this.Q[2 * s + a]);
+    }
+    act(env) { return this.greedy(this.stateOf(env)); }
+    statesVisited() { let n = 0; for (const v of this.visits) if (v) n++; return n; }
+  }
+
+  // ---------- Agent B: Deep Q-Network ----------
+  // Small MLP with ReLU, trained with Adam and Huber loss.
+  class MLP {
+    constructor(sizes, rng) {
+      this.sizes = sizes; this.W = []; this.b = [];
+      for (let l = 0; l < sizes.length - 1; l++) {
+        const nin = sizes[l], nout = sizes[l + 1], w = new Float32Array(nin * nout);
+        const lim = Math.sqrt(6 / (nin + nout));
+        for (let i = 0; i < w.length; i++) w[i] = (rng() * 2 - 1) * lim;
+        this.W.push(w); this.b.push(new Float32Array(nout));
+      }
+      this.acts = sizes.map(n => new Float32Array(n));
+      this.deltas = sizes.map(n => new Float32Array(n));
+      this.initAdam();
+    }
+    initAdam() {
+      this.mW = this.W.map(w => new Float32Array(w.length)); this.vW = this.W.map(w => new Float32Array(w.length));
+      this.mb = this.b.map(b => new Float32Array(b.length)); this.vb = this.b.map(b => new Float32Array(b.length));
+      this.gW = this.W.map(w => new Float32Array(w.length)); this.gb = this.b.map(b => new Float32Array(b.length));
+      this.step = 0;
+    }
+    copyFrom(o) { for (let l = 0; l < this.W.length; l++) { this.W[l].set(o.W[l]); this.b[l].set(o.b[l]); } }
+    forward(x) {             // returns activations of every layer (buffers are reused)
+      const acts = this.acts;
+      acts[0].set(x);
+      for (let l = 0; l < this.W.length; l++) {
+        const nin = this.sizes[l], nout = this.sizes[l + 1], W = this.W[l], b = this.b[l], a = acts[l], z = acts[l + 1];
+        const last = l === this.W.length - 1;
+        for (let j = 0; j < nout; j++) {
+          let s = b[j];
+          for (let i = 0; i < nin; i++) s += a[i] * W[i * nout + j];
+          z[j] = (!last && s < 0) ? 0 : s;
+        }
+      }
+      return acts;
+    }
+    predict(x) { const a = this.forward(x), o = a[a.length - 1]; return [o[0], o[1]]; }
+    zeroGrad() { for (const g of this.gW) g.fill(0); for (const g of this.gb) g.fill(0); }
+    backward(acts, dOut) {   // accumulate gradients
+      let d = dOut;
+      for (let l = this.W.length - 1; l >= 0; l--) {
+        const nin = this.sizes[l], nout = this.sizes[l + 1], a = acts[l], W = this.W[l], gW = this.gW[l], gb = this.gb[l];
+        const dPrev = this.deltas[l]; dPrev.fill(0);
+        for (let j = 0; j < nout; j++) {
+          const dj = d[j]; if (dj === 0) continue;
+          gb[j] += dj;
+          for (let i = 0; i < nin; i++) { gW[i * nout + j] += a[i] * dj; dPrev[i] += W[i * nout + j] * dj; }
+        }
+        if (l > 0) for (let i = 0; i < nin; i++) if (a[i] <= 0) dPrev[i] = 0;
+        d = dPrev;
+      }
+    }
+    adam(lr, scale) {
+      const b1 = 0.9, b2 = 0.999, eps = 1e-8; this.step++;
+      const c1 = 1 - Math.pow(b1, this.step), c2 = 1 - Math.pow(b2, this.step);
+      const upd = (p, g, m, v) => {
+        for (let i = 0; i < p.length; i++) {
+          const gi = g[i] * scale;
+          m[i] = b1 * m[i] + (1 - b1) * gi; v[i] = b2 * v[i] + (1 - b2) * gi * gi;
+          p[i] -= lr * (m[i] / c1) / (Math.sqrt(v[i] / c2) + eps);
+        }
+      };
+      for (let l = 0; l < this.W.length; l++) { upd(this.W[l], this.gW[l], this.mW[l], this.vW[l]); upd(this.b[l], this.gb[l], this.mb[l], this.vb[l]); }
+    }
+  }
+
+  class DQNAgent {
+    constructor(opts) {
+      opts = opts || {};
+      this.name = 'DQN';
+      this.rng = mulberry32(opts.seed || 2);
+      this.hidden = opts.hidden || 64;
+      this.pSwitch = opts.pSwitch !== undefined ? opts.pSwitch : 0.1;
+      this.net = new MLP([7, this.hidden, this.hidden, 2], this.rng);
+      this.target = new MLP([7, this.hidden, this.hidden, 2], this.rng);
+      this.target.copyFrom(this.net);
+      this.lr = opts.lr || 5e-4;
+      this.batch = opts.batch || 32;
+      this.capacity = opts.capacity || 30000;
+      this.warmup = opts.warmup || 1000;
+      this.trainEvery = opts.trainEvery || 2;
+      this.syncEvery = opts.syncEvery || 1000;
+      this.rScale = opts.rScale || 0.1;
+      this.double = opts.double !== undefined ? opts.double : false;          // extra reward scaling keeps Q-values near -10..0
+      this.buf = { s: new Float32Array(this.capacity * 7), a: new Uint8Array(this.capacity), R: new Float32Array(this.capacity),
+        d: new Float32Array(this.capacity), s2: new Float32Array(this.capacity * 7) };
+      this.size = 0; this.ptr = 0; this.updates = 0; this.seen = 0;
+      this.dOut = new Float32Array(2);
+    }
+    stateOf(env) {
+      const q = env.queueLens();
+      const c = v => Math.min(v, 40) / 20;
+      // Same information as the raw state, ordered relative to the signal:
+      // [green approach 1, green approach 2, red approach 1, red approach 2, phase one-hot, green time]
+      const g = PHASE_LANES[env.phase], r = PHASE_LANES[1 - env.phase];
+      return Float32Array.of(c(q[g[0]]), c(q[g[1]]), c(q[r[0]]), c(q[r[1]]), env.phase === 0 ? 1 : 0, env.phase === 1 ? 1 : 0, Math.min(env.greenTime, 60) / 60);
+    }
+    greedy(s) { const o = this.net.predict(s); return o[1] > o[0] ? 1 : 0; }
+    select(s, eps) { return this.rng() < eps ? (this.rng() < this.pSwitch ? 1 : 0) : this.greedy(s); }
+    act(env) { return this.greedy(this.stateOf(env)); }
+    learn(s, a, R, disc, s2) {
+      const p = this.ptr;
+      this.buf.s.set(s, p * 7); this.buf.s2.set(s2, p * 7);
+      this.buf.a[p] = a; this.buf.R[p] = R * this.rScale; this.buf.d[p] = disc;
+      this.ptr = (p + 1) % this.capacity; this.size = Math.min(this.size + 1, this.capacity);
+      this.seen++;
+      if (this.size >= this.warmup && this.seen % this.trainEvery === 0) this.trainStep();
+    }
+    trainStep() {
+      const net = this.net, B = this.batch;
+      net.zeroGrad();
+      let loss = 0;
+      for (let k = 0; k < B; k++) {
+        const i = Math.floor(this.rng() * this.size);
+        const s = this.buf.s.subarray(i * 7, i * 7 + 7), s2 = this.buf.s2.subarray(i * 7, i * 7 + 7);
+        const qn = this.target.predict(s2);
+        let next;
+        if (this.double) { const qo = this.net.predict(s2); next = qo[1] > qo[0] ? qn[1] : qn[0]; }  // Double DQN target
+        else next = Math.max(qn[0], qn[1]);
+        const y = this.buf.R[i] + this.buf.d[i] * next;
+        const acts = net.forward(s), out = acts[acts.length - 1];
+        const a = this.buf.a[i];
+        const err = out[a] - y;
+        const g = Math.max(-1, Math.min(1, err));         // Huber gradient
+        loss += Math.abs(err) <= 1 ? 0.5 * err * err : Math.abs(err) - 0.5;
+        const dOut = this.dOut; dOut[0] = 0; dOut[1] = 0; dOut[a] = g;
+        net.backward(acts, dOut);
+      }
+      net.adam(this.lr, 1 / B);
+      this.updates++;
+      if (this.updates % this.syncEvery === 0) this.target.copyFrom(net);
+      this.lastLoss = loss / B;
+    }
+  }
+
+  // ---------- Running and training ----------
+  function runEpisode(env, controller, onTick) {
+    env.reset();
+    while (!env.done()) {
+      let sw = false;
+      if (env.forcedSwitch()) sw = true;
+      else if (env.canDecide()) sw = controller.act(env) === 1;
+      env.tick(sw);
+      if (onTick) onTick(env);
+    }
+    return env.metrics();
+  }
+
+  // One training episode with SMDP-style updates between decision points.
+  function trainEpisode(agent, env, eps) {
+    env.reset();
+    let prev = null, totalR = 0;
+    while (!env.done()) {
+      let sw = false;
+      if (env.forcedSwitch()) sw = true;
+      else if (env.canDecide()) {
+        const s = agent.stateOf(env);
+        if (prev) agent.learn(prev.s, prev.a, prev.R, prev.disc, s);
+        const a = agent.select(s, eps);
+        prev = { s, a, R: 0, disc: 1 };
+        sw = a === 1;
+      }
+      const r = env.tick(sw);
+      totalR += r;
+      if (prev) { prev.R += prev.disc * r; prev.disc *= CFG.gamma; }
+    }
+    if (prev) agent.learn(prev.s, prev.a, prev.R, prev.disc, agent.stateOf(env));
+    return { totalReward: totalR, ...env.metrics() };
+  }
+
+  function epsilonAt(ep, total) {
+    const end = Math.max(1, Math.floor(total * 0.8));
+    return ep >= end ? 0.05 : 1 - 0.95 * ep / end;
+  }
+
+  // Training seeds: 1..999; evaluation seeds: 10001..10010 (never seen in training)
+  const EVAL_SEEDS = Array.from({ length: 10 }, (_, i) => 10001 + i);
+  function trainScenarioFor(ep, seedBase) {
+    const key = TRAIN_SCENARIOS[ep % TRAIN_SCENARIOS.length];
+    return { key, seed: (seedBase || 1) + ep };
+  }
+
+  // Validation seeds (separate from training and from the final test seeds)
+  const VAL_SEEDS = [5001, 5002];
+  function validationScore(agent, epLen) {
+    let sum = 0, n = 0;
+    for (const key of TRAIN_SCENARIOS) for (const seed of VAL_SEEDS) {
+      sum += runEpisode(new Intersection(key, seed, epLen), agent).avgWait; n++;
+    }
+    return sum / n;
+  }
+  function snapshot(agent) {
+    if (agent.Q) return { Q: agent.Q.slice() };
+    return { W: agent.net.W.map(w => w.slice()), b: agent.net.b.map(b => b.slice()) };
+  }
+  function restore(agent, snap) {
+    if (snap.Q) { agent.Q.set(snap.Q); return; }
+    for (let l = 0; l < snap.W.length; l++) { agent.net.W[l].set(snap.W[l]); agent.net.b[l].set(snap.b[l]); }
+  }
+
+  // Runs training one episode at a time so a page can stay responsive.
+  class Trainer {
+    constructor(kind, opts) {
+      opts = opts || {};
+      this.kind = kind;
+      this.episodes = opts.episodes || (kind === 'q' ? 3000 : 150);
+      this.epLen = opts.epLen || (kind === 'q' ? 3600 : 1800);
+      this.validateEvery = opts.validateEvery || (kind === 'q' ? 100 : 10);
+      const ps = opts.pSwitch !== undefined ? opts.pSwitch : 0.1;
+      this.agent = kind === 'q' ? new QLearningAgent({ seed: opts.seed || 1, pSwitch: ps })
+        : new DQNAgent({ seed: opts.seed || 2, lr: 1e-3, syncEvery: 500, trainEvery: 4, pSwitch: ps });
+      this.ep = 0; this.history = []; this.val = []; this.best = Infinity; this.bestEp = -1; this.snap = null;
+    }
+    done() { return this.ep >= this.episodes; }
+    step() {
+      const { key, seed } = trainScenarioFor(this.ep, 1);
+      const eps = epsilonAt(this.ep, this.episodes);
+      const r = trainEpisode(this.agent, new Intersection(key, seed, this.epLen), eps);
+      this.history.push({ ep: this.ep, scenario: key, eps, avgWait: r.avgWait });
+      this.ep++;
+      if (this.ep % this.validateEvery === 0 || this.done()) {
+        const v = validationScore(this.agent, this.epLen);
+        this.val.push({ ep: this.ep, score: v });
+        if (v < this.best) { this.best = v; this.bestEp = this.ep; this.snap = snapshot(this.agent); }
+      }
+      if (this.done() && this.snap) restore(this.agent, this.snap);
+      return r;
+    }
+  }
+
+  function makeController(kind, scenarioKey, agents) {
+    if (kind === 'fixed') return new FixedTime(websterPlan(scenarioKey));
+    if (kind === 'rule') return new RuleBased();
+    if (kind === 'q') return agents.q;
+    if (kind === 'dqn') return agents.dqn;
+    throw new Error('unknown controller ' + kind);
+  }
+
+  function evaluate(kind, scenarioKey, agents, seeds) {
+    seeds = seeds || EVAL_SEEDS;
+    const rows = seeds.map(seed => runEpisode(new Intersection(scenarioKey, seed), makeController(kind, scenarioKey, agents)));
+    const agg = {};
+    for (const k of Object.keys(rows[0])) {
+      const v = rows.map(r => r[k]), m = v.reduce((a, b) => a + b, 0) / v.length;
+      const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / Math.max(1, v.length - 1));
+      agg[k] = { mean: m, std: sd };
+    }
+    return agg;
+  }
+
+  const api = { CFG, LANES, PHASE_LANES, SCENARIOS, TRAIN_SCENARIOS, EVAL_SCENARIOS, EVAL_SEEDS, N_STATES,
+    mulberry32, Intersection, websterPlan, FixedTime, RuleBased, QLearningAgent, DQNAgent, MLP,
+    runEpisode, trainEpisode, Trainer, validationScore, VAL_SEEDS, snapshot, restore, epsilonAt, trainScenarioFor, makeController, evaluate, meanRates };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TrafficRL = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Small SVG chart helpers: a line chart with reference lines and a grouped bar chart.
+ * Both include a hover tooltip. No external libraries. */
+(function (root) {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function niceTicks(min, max, count) {
+    const span = max - min || 1;
+    const step0 = span / count, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const err = step0 / mag;
+    const step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+    const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+    const ticks = [];
+    for (let v = lo; v <= hi + step / 2; v += step) ticks.push(+v.toFixed(10));
+    return ticks;
+  }
+  function makeTip(container) {
+    let tip = container.querySelector('.tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; container.appendChild(tip); }
+    return tip;
+  }
+  function fillTip(tip, title, rows) {
+    tip.textContent = '';
+    const t = document.createElement('div'); t.className = 't'; t.textContent = title; tip.appendChild(t);
+    for (const r of rows) {
+      const row = document.createElement('div'); row.className = 'r';
+      const left = document.createElement('span');
+      const ln = document.createElement('i'); ln.className = 'ln'; ln.style.background = r.color; left.appendChild(ln);
+      left.appendChild(document.createTextNode(r.name));
+      const b = document.createElement('b'); b.textContent = r.value;
+      row.appendChild(left); row.appendChild(b); tip.appendChild(row);
+    }
+  }
+  function placeTip(tip, container, px, py) {
+    const cw = container.clientWidth;
+    tip.style.opacity = 1;
+    const tw = tip.offsetWidth;
+    let x = px + 14; if (x + tw > cw) x = px - tw - 14;
+    tip.style.left = Math.max(0, x) + 'px';
+    tip.style.top = Math.max(0, py - 10) + 'px';
+  }
+
+  // series: [{name, color, points:[{x,y}]}]; refs: [{name, color, y}]
+  function lineChart(container, opts) {
+    container.textContent = '';
+    const W = 560, H = 260, m = { l: 46, r: 92, t: 12, b: 34 };
+    const pts = opts.series.flatMap(s => s.points);
+    if (!pts.length) return;
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.y).concat((opts.refs || []).map(r => r.y));
+    const xMin = opts.xMin !== undefined ? opts.xMin : 0, xMax = opts.xMax || Math.max(...xs);
+    const yt = niceTicks(Math.max(0, Math.min(...ys) * 0.85), Math.max(...ys) * 1.05, 4);
+    const yMin = yt[0], yMax = yt[yt.length - 1];
+    const sx = v => m.l + (v - xMin) / (xMax - xMin || 1) * (W - m.l - m.r);
+    const sy = v => H - m.b - (v - yMin) / (yMax - yMin || 1) * (H - m.t - m.b);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.aria || 'Line chart' }, container);
+    const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
+    for (const v of yt) {
+      el('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v) }, g);
+      el('text', { x: m.l - 8, y: sy(v) + 4, 'text-anchor': 'end' }, ax).textContent = v;
+    }
+    for (const v of niceTicks(xMin, xMax, 5)) {
+      if (v > xMax) continue;
+      el('text', { x: sx(v), y: H - m.b + 18, 'text-anchor': 'middle' }, ax).textContent = v >= 1000 ? (v / 1000) + 'k' : v;
+    }
+    el('text', { x: W - m.r, y: H - 2, 'text-anchor': 'end' }, ax).textContent = opts.xLabel || '';
+    el('text', { x: 4, y: m.t - 2 + 0, 'text-anchor': 'start', dy: -2 }, ax).textContent = '';
+    // reference lines with direct labels
+    const refG = el('g', { class: 'ref' }, svg);
+    const placed = [];
+    for (const r of (opts.refs || [])) {
+      el('line', { x1: m.l, x2: W - m.r, y1: sy(r.y), y2: sy(r.y), stroke: r.color, 'stroke-width': 2, 'stroke-dasharray': '5 5' }, refG);
+      let ly = sy(r.y) + 4; for (const p of placed) if (Math.abs(p - ly) < 14) ly = p + (ly >= p ? 14 : -14);
+      placed.push(ly);
+      el('text', { x: W - m.r + 6, y: ly }, refG).textContent = r.name;
+    }
+    for (const s of opts.series) {
+      if (!s.points.length) continue;
+      const d = s.points.map((p, i) => (i ? 'L' : 'M') + sx(p.x).toFixed(1) + ' ' + sy(p.y).toFixed(1)).join(' ');
+      el('path', Object.assign({ d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s.dash ? { 'stroke-dasharray': '2 4' } : {}), svg);
+      const last = s.points[s.points.length - 1];
+      el('circle', { cx: sx(last.x), cy: sy(last.y), r: 4, fill: s.color, stroke: '#172a43', 'stroke-width': 2 }, svg);
+      if (s.best) el('circle', { cx: sx(s.best.x), cy: sy(s.best.y), r: 5, fill: 'none', stroke: s.color, 'stroke-width': 2 }, svg);
+    }
+    el('text', { x: m.l, y: m.t + 2, fill: '#a9b6c9', 'font-size': 12 }, svg).textContent = '';
+    // hover layer
+    const hair = el('line', { y1: m.t, y2: H - m.b, stroke: '#a9b6c9', 'stroke-width': 1, opacity: 0 }, svg);
+    const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    const tip = makeTip(container);
+    const main = opts.series.reduce((a, b) => (b.points.length > a.points.length ? b : a), opts.series[0]);
+    const move = ev => {
+      const box = svg.getBoundingClientRect();
+      const vx = (ev.clientX - box.left) / box.width * W;
+      let best = main.points[0];
+      for (const p of main.points) if (Math.abs(sx(p.x) - vx) < Math.abs(sx(best.x) - vx)) best = p;
+      hair.setAttribute('x1', sx(best.x)); hair.setAttribute('x2', sx(best.x)); hair.setAttribute('opacity', .5);
+      const rows = opts.series.map(s => { const p = s.points.find(q => q.x === best.x); return p && { name: s.name, color: s.color, value: opts.fmt(p.y) }; }).filter(Boolean)
+        .concat((opts.refs || []).map(r => ({ name: r.name, color: r.color, value: opts.fmt(r.y) })));
+      fillTip(tip, (opts.xName || 'x') + ' ' + best.x, rows);
+      placeTip(tip, container, sx(best.x) / W * box.width, ev.clientY - container.getBoundingClientRect().top);
+    };
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerleave', () => { tip.style.opacity = 0; hair.setAttribute('opacity', 0); });
+  }
+
+  // categories: [label]; series: [{name, color, values:[{mean,std}|null]}]
+  function barChart(container, opts) {
+    container.textContent = '';
+    const W = 920, H = 340, m = { l: 52, r: 12, t: 14, b: 38 };
+    const all = opts.series.flatMap(s => s.values.filter(Boolean).map(v => v.mean + (v.std || 0)));
+    const yt = niceTicks(0, Math.max(...all) * 1.05, 5);
+    const yMax = yt[yt.length - 1];
+    const sy = v => H - m.b - v / yMax * (H - m.t - m.b);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.aria || 'Bar chart' }, container);
+    const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
+    for (const v of yt) {
+      el('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v) }, g);
+      el('text', { x: m.l - 8, y: sy(v) + 4, 'text-anchor': 'end' }, ax).textContent = opts.tick ? opts.tick(v) : v;
+    }
+    const nC = opts.categories.length, nS = opts.series.length;
+    const groupW = (W - m.l - m.r) / nC, inner = groupW * 0.72, gap = 2;
+    const barW = Math.min(36, (inner - gap * (nS - 1)) / nS);
+    const tip = makeTip(container);
+    opts.categories.forEach((cat, ci) => {
+      const gx = m.l + ci * groupW + (groupW - (barW * nS + gap * (nS - 1))) / 2;
+      el('text', { x: m.l + ci * groupW + groupW / 2, y: H - m.b + 22, 'text-anchor': 'middle' }, ax).textContent = cat;
+      opts.series.forEach((s, si) => {
+        const v = s.values[ci]; if (!v) return;
+        const x = gx + si * (barW + gap), y = sy(v.mean), h = Math.max(1, sy(0) - y);
+        const r = Math.min(4, barW / 2, h);
+        const d = `M${x} ${sy(0)} V${y + r} Q${x} ${y} ${x + r} ${y} H${x + barW - r} Q${x + barW} ${y} ${x + barW} ${y + r} V${sy(0)} Z`;
+        const bar = el('path', { d, fill: s.color, tabindex: 0 }, svg);
+        if (v.std) {
+          const cx = x + barW / 2;
+          el('line', { x1: cx, x2: cx, y1: sy(v.mean + v.std), y2: sy(Math.max(0, v.mean - v.std)), stroke: '#f4f7fb', 'stroke-width': 1.5, opacity: .7 }, svg);
+          el('line', { x1: cx - 4, x2: cx + 4, y1: sy(v.mean + v.std), y2: sy(v.mean + v.std), stroke: '#f4f7fb', 'stroke-width': 1.5, opacity: .7 }, svg);
+        }
+        const hit = el('rect', { x: x - 1, y: m.t, width: barW + 2, height: H - m.t - m.b, fill: 'transparent' }, svg);
+        const show = ev => {
+          bar.setAttribute('opacity', .8);
+          fillTip(tip, cat, [{ name: s.name, color: s.color, value: opts.fmt(v.mean) + (v.std ? ' ± ' + opts.fmt(v.std) : '') }]);
+          const box = svg.getBoundingClientRect();
+          placeTip(tip, container, (x + barW) / W * box.width, ev && ev.clientY ? ev.clientY - container.getBoundingClientRect().top : y / H * box.height);
+        };
+        const hide = () => { bar.setAttribute('opacity', 1); tip.style.opacity = 0; };
+        hit.addEventListener('pointermove', show); hit.addEventListener('pointerleave', hide);
+        bar.addEventListener('focus', () => show(null)); bar.addEventListener('blur', hide);
+      });
+    });
+    el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#3a5279', 'stroke-width': 1 }, svg);
+  }
+
+  root.Charts = { lineChart, barChart };
+})(window);
+</script>
+<script>/* Page logic: live demo, training, benchmark, validation checks. */
+(function () {
+  'use strict';
+  const T = window.TrafficRL, C = window.Charts, CFG = T.CFG;
+  const $ = id => document.getElementById(id);
+  const COLORS = { fixed: '#4b93e0', rule: '#d9822a', q: '#1fae96', dqn: '#9479ec' };
+  const NAMES = { fixed: 'Fixed-time', rule: 'Rule-based', q: 'Q-learning', dqn: 'DQN' };
+  const agents = { q: null, dqn: null };
+  const trainInfo = {};
+
+  // ---------- helpers ----------
+  const fmtClock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const phaseName = p => p === 0 ? 'N–S' : 'E–W';
+  const planCache = {};
+  const planFor = key => planCache[key] || (planCache[key] = T.websterPlan(key));
+  // fixed-time controller that picks the plan for whichever scenario it is run on
+  const fixedAny = { act: env => (env.greenTime >= planFor(env.scenarioKey).greens[env.phase] ? 1 : 0) };
+  const ruleCtl = new T.RuleBased();
+  function controllerFor(kind, key) {
+    if (kind === 'fixed') return new T.FixedTime(planFor(key));
+    if (kind === 'rule') return ruleCtl;
+    return agents[kind];
+  }
+
+  // ======================================================================
+  // LIVE DEMO
+  // ======================================================================
+  const canvas = $('sim'), ctx = canvas.getContext('2d');
+  const S = 640, DPR = 2;
+  canvas.width = S * DPR; canvas.height = S * DPR; ctx.scale(DPR, DPR);
+  const c = S / 2, half = 38, laneOff = 19, carW = 16, carL = 26, gapL = 32;
+
+  const demo = { kind: 'q', scen: 'peak', seed: T.EVAL_SEEDS[0], speed: 5, playing: true, env: null, acc: 0, movers: [], last: null, finished: false };
+
+  const scenSel = $('scenSel');
+  for (const k of T.EVAL_SCENARIOS) {
+    const o = document.createElement('option'); o.value = k; o.textContent = T.SCENARIOS[k].name; scenSel.appendChild(o);
+  }
+  scenSel.value = demo.scen;
+
+  function resetDemo() {
+    demo.env = new T.Intersection(demo.scen, demo.seed);
+    demo.acc = 0; demo.movers = []; demo.last = null; demo.finished = false;
+    updateStats(); draw();
+  }
+
+  function demoTick() {
+    const env = demo.env, ctl = controllerFor(demo.kind, demo.scen);
+    let sw = false, info;
+    if (env.mode !== 'green') info = { type: 'transition' };
+    else if (env.forcedSwitch()) { sw = true; info = { type: 'max' }; }
+    else if (!env.canDecide()) info = { type: 'min' };
+    else { sw = ctl.act(env) === 1; info = { type: 'decide', sw, detail: explain(env) }; }
+    env.tick(sw);
+    for (const lane of env.lastDepartures) demo.movers.push({ lane, d: 0 });
+    demo.last = info;
+    if (env.done()) { demo.finished = true; demo.playing = false; $('playBtn').textContent = 'Play'; }
+  }
+
+  function explain(env) {
+    const q = env.queueLens(), g = T.PHASE_LANES[env.phase], r = T.PHASE_LANES[1 - env.phase];
+    const gq = q[g[0]] + q[g[1]], rq = q[r[0]] + q[r[1]];
+    if (demo.kind === 'fixed') { const p = planFor(demo.scen); return `Webster plan: N–S ${p.greens[0]} s, E–W ${p.greens[1]} s green (cycle ≈ ${p.cycle} s).`; }
+    if (demo.kind === 'rule') return `Waiting on green: ${gq}, on red: ${rq}. Switch only when the green queue is empty.`;
+    if (demo.kind === 'q') {
+      const a = agents.q, s = a.stateOf(env);
+      return `Q(keep) = ${a.Q[2 * s].toFixed(2)}, Q(switch) = ${a.Q[2 * s + 1].toFixed(2)}. The higher value wins.`;
+    }
+    const o = agents.dqn.net.predict(agents.dqn.stateOf(env));
+    return `Network output: Q(keep) = ${o[0].toFixed(2)}, Q(switch) = ${o[1].toFixed(2)}.`;
+  }
+
+  function updateStats() {
+    const env = demo.env, m = env.metrics();
+    $('mTime').textContent = fmtClock(env.t);
+    $('mWait').textContent = m.avgWait.toFixed(1) + ' s';
+    $('mQueue').textContent = env.totalQueue();
+    $('mThr').textContent = env.departed;
+    const box = $('decision'); box.textContent = '';
+    const head = document.createElement('div'), sub = document.createElement('div');
+    const b = document.createElement('b');
+    const L = demo.last;
+    if (demo.finished) { b.textContent = 'Hour complete. '; head.appendChild(b); head.appendChild(document.createTextNode(`Average waiting time ${m.avgWait.toFixed(1)} s, ${env.departed} vehicles served. Try another controller on the same traffic.`)); }
+    else if (!L) head.textContent = 'Press play to start.';
+    else if (L.type === 'transition') { b.textContent = env.mode === 'yellow' ? 'Yellow' : 'All-red'; head.appendChild(b); head.appendChild(document.createTextNode(' — safe change of phase (5 s, nobody moves).')); }
+    else if (L.type === 'min') { b.textContent = `Keep ${phaseName(env.phase)} green`; head.appendChild(b); head.appendChild(document.createTextNode(` — minimum green (${CFG.minGreen} s) not reached yet.`)); }
+    else if (L.type === 'max') { b.textContent = 'Switch'; head.appendChild(b); head.appendChild(document.createTextNode(` — maximum green (${CFG.maxGreen} s) reached.`)); }
+    else { b.textContent = L.sw ? 'Decision: switch' : `Decision: keep ${phaseName(env.phase)} green`; head.appendChild(b); sub.textContent = L.detail; }
+    box.appendChild(head); box.appendChild(sub);
+  }
+
+  // drawing ---------------------------------------------------------------
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+  // lane geometry: queue position k → car rect; direction of travel
+  function laneGeom(i) {
+    // 0: from north heading south (west half of the N–S road), queue extends upward
+    if (i === 0) return { pos: k => [c - laneOff - carW / 2, c - half - 6 - carL - k * gapL, carW, carL], move: d => [c - laneOff - carW / 2, c - half - 6 - carL + d, carW, carL] };
+    if (i === 1) return { pos: k => [c + laneOff - carW / 2, c + half + 6 + k * gapL, carW, carL], move: d => [c + laneOff - carW / 2, c + half + 6 - d, carW, carL] };
+    if (i === 2) return { pos: k => [c + half + 6 + k * gapL, c - laneOff - carW / 2, carL, carW], move: d => [c + half + 6 - d, c - laneOff - carW / 2, carL, carW] };
+    return { pos: k => [c - half - 6 - carL - k * gapL, c + laneOff - carW / 2, carL, carW], move: d => [c - half - 6 - carL + d, c + laneOff - carW / 2, carL, carW] };
+  }
+  const GEOM = [0, 1, 2, 3].map(laneGeom);
+  function lightState(i) {
+    const env = demo.env, served = T.PHASE_LANES[env.phase].includes(i);
+    if (!served) return 'red';
+    return env.mode === 'green' ? 'green' : env.mode === 'yellow' ? 'yellow' : 'red';
+  }
+  function draw() {
+    const env = demo.env;
+    ctx.clearRect(0, 0, S, S);
+    ctx.fillStyle = '#13233a'; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = '#2b3b50';
+    ctx.fillRect(c - half, 0, half * 2, S); ctx.fillRect(0, c - half, S, half * 2);
+    // centre dashes
+    ctx.strokeStyle = 'rgba(232,237,243,.55)'; ctx.lineWidth = 2; ctx.setLineDash([16, 14]);
+    ctx.beginPath();
+    ctx.moveTo(c, 0); ctx.lineTo(c, c - half - 4); ctx.moveTo(c, c + half + 4); ctx.lineTo(c, S);
+    ctx.moveTo(0, c); ctx.lineTo(c - half - 4, c); ctx.moveTo(c + half + 4, c); ctx.lineTo(S, c);
+    ctx.stroke(); ctx.setLineDash([]);
+    // stop lines on incoming halves
+    ctx.fillStyle = '#e8edf3';
+    ctx.fillRect(c - half, c - half - 4, half, 3); ctx.fillRect(c, c + half + 1, half, 3);
+    ctx.fillRect(c + half + 1, c - half, 3, half); ctx.fillRect(c - half - 4, c, 3, half);
+    // queues
+    const q = env.queueLens();
+    ctx.font = '600 13px Inter, system-ui, sans-serif';
+    for (let i = 0; i < 4; i++) {
+      const st = lightState(i), color = st === 'green' ? '#5aa7f5' : '#fdb05a';
+      const maxVis = 7, n = Math.min(q[i], maxVis);
+      ctx.fillStyle = color;
+      for (let k = 0; k < n; k++) { const [x, y, w, h] = GEOM[i].pos(k); rr(x, y, w, h, 5); }
+      if (q[i] > maxVis) {
+        const [x, y, w, h] = GEOM[i].pos(maxVis);
+        ctx.fillStyle = '#f4f7fb'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('+' + (q[i] - maxVis), x + w / 2, y + h / 2);
+      }
+    }
+    // movers through the junction
+    ctx.fillStyle = '#c9d4e2';
+    for (const m of demo.movers) { const [x, y, w, h] = GEOM[m.lane].move(m.d); rr(x, y, w, h, 5); }
+    // signal heads
+    const heads = [[c - half - 30, c - half - 30], [c + half + 8, c + half + 8], [c + half + 8, c - half - 30], [c - half - 30, c + half + 8]];
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = heads[i], st = lightState(i);
+      ctx.fillStyle = '#0a1220'; rr(x, y, 22, 22, 6);
+      ctx.fillStyle = st === 'green' ? '#4cdb94' : st === 'yellow' ? '#fdb05a' : '#f26b6b';
+      ctx.beginPath(); ctx.arc(x + 11, y + 11, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    // labels
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#a9b6c9'; ctx.font = '600 12px Inter, system-ui, sans-serif';
+    ctx.fillText('N', c + half + 10, 20); ctx.fillText('S', c - half - 20, S - 12); ctx.fillText('E', S - 20, c - half - 10); ctx.fillText('W', 12, c + half + 22);
+    ctx.font = '600 14px Inter, system-ui, sans-serif'; ctx.fillStyle = '#f4f7fb';
+    const label = env.mode === 'green' ? `${phaseName(env.phase)} green · ${env.greenTime} s` : env.mode === 'yellow' ? `${phaseName(env.phase)} yellow` : 'All-red';
+    ctx.fillText(label, 16, S - 40);
+    ctx.fillStyle = COLORS[demo.kind]; ctx.fillText(NAMES[demo.kind], 16, S - 18);
+    ctx.fillStyle = '#a9b6c9'; ctx.textAlign = 'right'; ctx.fillText(T.SCENARIOS[demo.scen].short + ' · ' + fmtClock(env.t), S - 16, S - 18);
+  }
+
+  let lastFrame = performance.now();
+  function frame(now) {
+    const dt = Math.max(0, Math.min(0.1, (now - lastFrame) / 1000)); lastFrame = now;
+    if (demo.playing && demo.env && !demo.finished && agentReady(demo.kind)) {
+      demo.acc += dt * demo.speed;
+      let n = 0;
+      while (demo.acc >= 1 && n < 200 && !demo.finished) { demoTick(); demo.acc -= 1; n++; }
+      const step = dt * demo.speed * 70;  // pixels per simulated second ≈ 70
+      for (const m of demo.movers) m.d += step;
+      demo.movers = demo.movers.filter(m => m.d < S);
+      if (demo.movers.length > 80) demo.movers.splice(0, demo.movers.length - 80);
+      draw(); updateStats();
+    }
+    requestAnimationFrame(frame);
+  }
+  const agentReady = k => (k === 'fixed' || k === 'rule' || agents[k]);
+
+  $('ctrlSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    demo.kind = b.dataset.c;
+    for (const x of $('ctrlSeg').querySelectorAll('button')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    demo.playing = true; $('playBtn').textContent = 'Pause';
+    resetDemo();
+  });
+  scenSel.addEventListener('change', () => { demo.scen = scenSel.value; demo.playing = true; $('playBtn').textContent = 'Pause'; resetDemo(); });
+  $('playBtn').addEventListener('click', () => {
+    if (demo.finished) resetDemo();
+    demo.playing = !demo.playing; $('playBtn').textContent = demo.playing ? 'Pause' : 'Play';
+  });
+  $('resetBtn').addEventListener('click', () => { resetDemo(); demo.playing = true; $('playBtn').textContent = 'Pause'; });
+  $('speedSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    demo.speed = +b.dataset.s;
+    for (const x of $('speedSeg').querySelectorAll('button')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+  });
+
+  // ======================================================================
+  // TRAINING
+  // ======================================================================
+  const refCache = {};
+  function baselineRefs(epLen) {
+    if (!refCache[epLen]) refCache[epLen] = [
+      { name: 'Fixed-time', color: COLORS.fixed, y: T.validationScore(fixedAny, epLen) },
+      { name: 'Rule-based', color: COLORS.rule, y: T.validationScore(ruleCtl, epLen) }
+    ];
+    return refCache[epLen];
+  }
+  function drawCurve(kind, val, epLen, bestEp) {
+    const pts = val.map(v => ({ x: v.ep, y: v.score }));
+    if (!pts.length) return;
+    const best = val.find(v => v.ep === bestEp);
+    C.lineChart($(kind === 'q' ? 'qChart' : 'dqnChart'), {
+      series: [{ name: NAMES[kind], color: COLORS[kind], points: pts, best: best && { x: best.ep, y: best.score } }],
+      refs: baselineRefs(epLen), xLabel: 'episode', xName: 'Episode', xMax: kind === 'q' ? 3000 : 150,
+      fmt: v => v.toFixed(1) + ' s', aria: NAMES[kind] + ' validation waiting time by episode'
+    });
+  }
+
+  function makeWorker() { try { return new Worker('js/worker.js'); } catch (e) { return null; } }
+
+  function train(kind) {
+    return new Promise(resolve => {
+      const btn = $(kind === 'q' ? 'trainQ' : 'trainDQN'), prog = $(kind === 'q' ? 'qProg' : 'dqnProg'), status = $(kind === 'q' ? 'qStatus' : 'dqnStatus');
+      btn.disabled = true;
+      status.textContent = 'Training…';
+      const onProgress = d => {
+        prog.style.width = (100 * d.ep / d.episodes) + '%';
+        status.textContent = `Episode ${d.ep} / ${d.episodes} · best validation wait ${isFinite(d.best) ? d.best.toFixed(1) + ' s' : '—'} · ${d.seconds.toFixed(1)} s`;
+        drawCurve(kind, d.val, kind === 'q' ? 3600 : 1800, d.bestEp);
+      };
+      const onDone = d => {
+        const agent = kind === 'q' ? new T.QLearningAgent() : new T.DQNAgent();
+        T.restore(agent, d.snap);
+        agents[kind] = agent;
+        trainInfo[kind] = { seconds: d.seconds, bestEp: d.bestEp, best: d.best, statesVisited: d.statesVisited, episodes: d.episodes };
+        prog.style.width = '100%';
+        status.textContent = `Done in ${d.seconds.toFixed(1)} s · best version from episode ${d.bestEp} (validation wait ${d.best.toFixed(1)} s)` +
+          (d.statesVisited ? ` · ${d.statesVisited} of ${T.N_STATES} states visited` : '');
+        drawCurve(kind, d.val, d.epLen, d.bestEp);
+        btn.disabled = false; btn.textContent = 'Retrain';
+        const segBtn = document.querySelector(`#ctrlSeg button[data-c="${kind}"]`);
+        segBtn.disabled = false;
+        $(kind === 'q' ? 'qLbl' : 'dqnLbl').textContent = 'trained';
+        if (demo.kind === kind) resetDemo();
+        resolve();
+      };
+      const w = makeWorker();
+      if (w) {
+        w.onmessage = e => { if (e.data.type === 'progress') onProgress(e.data); else { onDone(e.data); w.terminate(); } };
+        w.onerror = () => { w.terminate(); trainInline(kind, onProgress, onDone); };
+        w.postMessage({ kind });
+      } else trainInline(kind, onProgress, onDone);
+    });
+  }
+  // Fallback when Web Workers are unavailable (e.g. opened as a local file)
+  function trainInline(kind, onProgress, onDone) {
+    const tr = new T.Trainer(kind), t0 = performance.now();
+    const chunk = () => {
+      const start = performance.now();
+      while (!tr.done() && performance.now() - start < 30) tr.step();
+      const d = { ep: tr.ep, episodes: tr.episodes, val: tr.val, best: tr.best, bestEp: tr.bestEp, seconds: (performance.now() - t0) / 1000 };
+      if (tr.done()) onDone({ ...d, snap: tr.snap, epLen: tr.epLen, statesVisited: tr.agent.statesVisited ? tr.agent.statesVisited() : null });
+      else { onProgress(d); setTimeout(chunk, 0); }
+    };
+    chunk();
+  }
+  $('trainQ').addEventListener('click', () => train('q'));
+  $('trainDQN').addEventListener('click', () => { $('dqnChart').textContent = ''; train('dqn'); });
+
+  // ======================================================================
+  // BENCHMARK
+  // ======================================================================
+  const bench = { results: null };
+  const METRICS = {
+    avgWait: { fmt: v => v.toFixed(1) + ' s', tick: v => v + ' s', better: 'low' },
+    avgQueue: { fmt: v => v.toFixed(1), tick: v => v, better: 'low' },
+    throughput: { fmt: v => Math.round(v).toString(), tick: v => v, better: 'high' },
+    stopRate: { fmt: v => Math.round(v * 100) + '%', tick: v => Math.round(v * 100) + '%', better: 'low' }
+  };
+  function runBenchmark() {
+    const kinds = ['fixed', 'rule'].concat(agents.q ? ['q'] : [], agents.dqn ? ['dqn'] : []);
+    const jobs = []; for (const k of kinds) for (const s of T.EVAL_SCENARIOS) jobs.push([k, s]);
+    const res = {}; for (const k of kinds) res[k] = {};
+    const btn = $('benchBtn'), st = $('benchStatus'); btn.disabled = true;
+    let i = 0;
+    const next = () => {
+      if (i >= jobs.length) { bench.results = { kinds, res }; btn.disabled = false; btn.textContent = 'Run again'; st.textContent = `${kinds.length} controllers × 5 scenarios × 10 unseen seeds`; renderBench(); return; }
+      const [k, s] = jobs[i++];
+      st.textContent = `Running ${NAMES[k]} on ${T.SCENARIOS[s].short}… (${i}/${jobs.length})`;
+      setTimeout(() => {
+        const rows = T.EVAL_SEEDS.map(seed => T.runEpisode(new T.Intersection(s, seed), controllerFor(k, s)));
+        const agg = {};
+        for (const m of Object.keys(rows[0])) {
+          const v = rows.map(r => r[m]), mean = v.reduce((a, b) => a + b, 0) / v.length;
+          agg[m] = { mean, std: Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (v.length - 1)) };
+        }
+        res[k][s] = agg; next();
+      }, 0);
+    };
+    next();
+  }
+  function renderBench() {
+    if (!bench.results) return;
+    const { kinds, res } = bench.results, metric = $('metricSel').value, M = METRICS[metric];
+    // legend
+    const lg = $('benchLegend'); lg.textContent = '';
+    for (const k of kinds) { const s = document.createElement('span'), i = document.createElement('i'); i.style.background = COLORS[k]; s.appendChild(i); s.appendChild(document.createTextNode(NAMES[k])); lg.appendChild(s); }
+    C.barChart($('benchChart'), {
+      categories: T.EVAL_SCENARIOS.map(s => T.SCENARIOS[s].short),
+      series: kinds.map(k => ({ name: NAMES[k], color: COLORS[k], values: T.EVAL_SCENARIOS.map(s => res[k][s][metric]) })),
+      fmt: M.fmt, tick: M.tick, aria: 'Benchmark results by scenario and controller'
+    });
+    // table
+    const tw = $('benchTable'); tw.textContent = '';
+    const tbl = document.createElement('table'); tbl.className = 'res';
+    const hr = tbl.insertRow(); const th0 = document.createElement('th'); th0.textContent = 'Scenario'; hr.appendChild(th0);
+    for (const k of kinds) { const th = document.createElement('th'); th.textContent = NAMES[k]; hr.appendChild(th); }
+    for (const s of T.EVAL_SCENARIOS) {
+      const tr = tbl.insertRow(); const td0 = tr.insertCell(); td0.textContent = T.SCENARIOS[s].name;
+      const vals = kinds.map(k => res[k][s][metric].mean);
+      const bestV = M.better === 'low' ? Math.min(...vals) : Math.max(...vals);
+      kinds.forEach((k, j) => {
+        const td = tr.insertCell(), v = res[k][s][metric];
+        td.textContent = M.fmt(v.mean) + ' ± ' + M.fmt(v.std);
+        if (Math.abs(vals[j] - bestV) < 1e-9) td.className = 'best';
+        if (k !== 'fixed') {
+          const base = res.fixed[s][metric].mean, d = document.createElement('span'); d.className = 'd';
+          const pct = base ? (v.mean - base) / base * 100 : 0;
+          d.textContent = (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(0) + '% vs fixed'; td.appendChild(d);
+        }
+      });
+    }
+    tw.appendChild(tbl);
+    renderSummary();
+  }
+  function renderSummary() {
+    const { kinds, res } = bench.results, box = $('benchSummary'); box.textContent = '';
+    const ul = document.createElement('ul');
+    const add = t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); };
+    const scen = T.EVAL_SCENARIOS, short = s => T.SCENARIOS[s].short.toLowerCase();
+    for (const k of ['q', 'dqn']) {
+      if (!kinds.includes(k)) continue;
+      const met = [], red = [];
+      let beatsRule = 0;
+      for (const s of scen) {
+        const w = res[k][s].avgWait.mean, wf = res.fixed[s].avgWait.mean;
+        const thrOk = res[k][s].throughput.mean >= res.fixed[s].throughput.mean * 0.99;
+        const r = (wf - w) / wf * 100; red.push(r);
+        if (r >= 10 && thrOk) met.push(short(s));
+        if (w < res.rule[s].avgWait.mean) beatsRule++;
+      }
+      const avg = red.reduce((a, b) => a + b, 0) / red.length;
+      add(`RQ1 · ${NAMES[k]}: at least 10% less waiting than tuned fixed-time (without losing throughput) in ${met.length} of 5 scenarios` +
+        (met.length ? ` (${met.join(', ')})` : '') + `. Average change vs fixed-time: ${avg > 0 ? '−' : '+'}${Math.abs(avg).toFixed(0)}%. Lower waiting than the rule-based controller in ${beatsRule} of 5 scenarios.`);
+    }
+    if (kinds.includes('q') && kinds.includes('dqn')) {
+      let dqnBetter = 0; for (const s of scen) if (res.dqn[s].avgWait.mean < res.q[s].avgWait.mean) dqnBetter++;
+      const tq = trainInfo.q && trainInfo.q.seconds, td = trainInfo.dqn && trainInfo.dqn.seconds;
+      add(`RQ2 · DQN has lower waiting time than Q-learning in ${dqnBetter} of 5 scenarios.` + (tq && td ? ` Training took ${td.toFixed(0)} s for DQN versus ${tq.toFixed(1)} s for Q-learning on this device.` : ''));
+    } else add('RQ2 · Train the DQN above and run the benchmark again to compare it with Q-learning.');
+    add('Results change slightly from one training run to the next; the final report will average several training runs.');
+    box.appendChild(ul);
+  }
+  $('benchBtn').addEventListener('click', runBenchmark);
+  $('metricSel').addEventListener('change', renderBench);
+
+  // ======================================================================
+  // VALIDATION CHECKS
+  // ======================================================================
+  function runChecks() {
+    if (!document.getElementById('checks')) return;
+    const out = [];
+    // 1. zero arrivals
+    { const env = new T.Intersection('peak', 1); env.sc = { rate: () => [0, 0, 0, 0] };
+      const m = T.runEpisode(env, ruleCtl);
+      out.push({ ok: env.arrived === 0 && m.avgQueue === 0, t: 'Zero arrivals produce zero queue', d: `arrived ${env.arrived}, average queue ${m.avgQueue}` }); }
+    // 2. conservation, every controller type
+    { let ok = true, det = [];
+      for (const k of ['fixed', 'rule']) for (const s of T.EVAL_SCENARIOS) {
+        const env = new T.Intersection(s, 10001); T.runEpisode(env, controllerFor(k, s));
+        if (env.arrived !== env.departed + env.totalQueue()) ok = false;
+        if (s === 'peak' && k === 'fixed') det.push(`${env.arrived} arrived = ${env.departed} departed + ${env.totalQueue()} still queued`);
+      }
+      out.push({ ok, t: 'Vehicle conservation: arrived = departed + still queued', d: det[0] + ' (peak, fixed-time); checked on all scenarios' }); }
+    // 3. capacity and safety constraints, including a random controller
+    { const rng = T.mulberry32(99); const randomCtl = { act: () => (rng() < 0.3 ? 1 : 0) };
+      let minG = Infinity, maxG = 0, maxDep = 0, badTrans = 0, maxThrLane = 0;
+      for (const [name, ctl] of [['random', randomCtl], ['rule', ruleCtl], ['fixed', fixedAny]]) {
+        const env = new T.Intersection('peak', 4242); env.sc = { rate: () => [0.45, 0.45, 0.45, 0.45] }; env.reset();
+        let prevMode = 'green', gStart = 0, transLen = 0;
+        const perLane = [0, 0, 0, 0];
+        while (!env.done()) {
+          let sw = false;
+          if (env.forcedSwitch()) sw = true; else if (env.canDecide()) sw = ctl.act(env) === 1;
+          const gBefore = env.greenTime, modeBefore = env.mode;
+          env.tick(sw);
+          const laneCounts = [0, 0, 0, 0]; for (const l of env.lastDepartures) { laneCounts[l]++; perLane[l]++; }
+          maxDep = Math.max(maxDep, ...laneCounts);
+          if (modeBefore === 'green' && env.mode === 'yellow') { minG = Math.min(minG, gBefore); maxG = Math.max(maxG, gBefore); transLen = 0; }
+          if (env.mode !== 'green') { transLen++; if (env.lastDepartures.length) badTrans++; }
+          if (modeBefore !== 'green' && env.mode === 'green' && transLen !== CFG.yellow + CFG.allRed) badTrans++;
+        }
+        maxThrLane = Math.max(maxThrLane, ...perLane.map(v => v * 3600 / env.T));
+      }
+      out.push({ ok: maxDep <= 1 && maxThrLane <= CFG.satFlow * 3600, t: 'Saturation flow respects road capacity', d: `at most 1 vehicle per lane per second; busiest lane ${Math.round(maxThrLane)} veh/h ≤ ${CFG.satFlow * 3600}` });
+      out.push({ ok: minG >= CFG.minGreen && maxG <= CFG.maxGreen && badTrans === 0, t: 'Safety constraints hold, even for a random controller', d: `green lasted ${minG}–${maxG} s; every switch had ${CFG.yellow} s yellow + ${CFG.allRed} s all-red with no departures` }); }
+    // 4. identical traffic for every controller
+    { const arrivals = k => { const env = new T.Intersection('heldout', 10003); const seq = []; while (!env.done()) { env.tick(env.forcedSwitch() || (env.canDecide() && controllerFor(k, 'heldout').act(env) === 1)); seq.push(env.lastArrivals.join('')); } return seq.join('|'); };
+      const a = arrivals('fixed'), b = arrivals('rule');
+      out.push({ ok: a === b, t: 'Same seed gives every controller identical traffic', d: 'arrival sequence compared second by second (fixed-time vs rule-based)' }); }
+    const box = $('checks'); box.textContent = '';
+    for (const r of out) {
+      const d = document.createElement('div'); d.className = 'check';
+      const b = document.createElement('span'); b.className = 'badge ' + (r.ok ? 'pass' : 'fail'); b.textContent = r.ok ? 'PASS' : 'FAIL';
+      const p = document.createElement('p'); p.textContent = r.t; const sm = document.createElement('small'); sm.textContent = r.d; p.appendChild(sm);
+      d.appendChild(b); d.appendChild(p); box.appendChild(d);
+    }
+  }
+
+  // ---------- start ----------
+  resetDemo();
+  requestAnimationFrame(frame);
+  setTimeout(runChecks, 50);
+  train('q');
+})();
+</script>
+</body></html>

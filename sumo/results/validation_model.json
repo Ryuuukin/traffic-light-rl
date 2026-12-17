@@ -1,0 +1,18 @@
+{
+ "zeroDemand": {
+  "ok": true,
+  "avgQueue": 0.0,
+  "departed": 0
+ },
+ "saturation": {
+  "ok": true,
+  "vehPerHourGreen": {
+   "C2E_1": 1538.4,
+   "C2E_2": 1588.8
+  }
+ },
+ "sameTraffic": {
+  "ok": true,
+  "vehicles": 3193
+ }
+}

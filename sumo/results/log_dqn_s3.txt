@@ -1,0 +1,17 @@
+[dqn_queue_s3] ep 10/160 val wait 167.7 s (best 167.7 @ 10) 47s
+[dqn_queue_s3] ep 20/160 val wait 155.6 s (best 155.6 @ 20) 91s
+[dqn_queue_s3] ep 30/160 val wait 152.4 s (best 152.4 @ 30) 134s
+[dqn_queue_s3] ep 40/160 val wait 55.4 s (best 55.4 @ 40) 177s
+[dqn_queue_s3] ep 50/160 val wait 128.8 s (best 55.4 @ 40) 217s
+[dqn_queue_s3] ep 60/160 val wait 127.6 s (best 55.4 @ 40) 258s
+[dqn_queue_s3] ep 70/160 val wait 58.0 s (best 55.4 @ 40) 286s
+[dqn_queue_s3] ep 80/160 val wait 139.2 s (best 55.4 @ 40) 323s
+[dqn_queue_s3] ep 90/160 val wait 43.0 s (best 43.0 @ 90) 348s
+[dqn_queue_s3] ep 100/160 val wait 60.5 s (best 43.0 @ 90) 375s
+[dqn_queue_s3] ep 110/160 val wait 59.3 s (best 43.0 @ 90) 401s
+[dqn_queue_s3] ep 120/160 val wait 85.4 s (best 43.0 @ 90) 432s
+[dqn_queue_s3] ep 130/160 val wait 40.3 s (best 40.3 @ 130) 452s
+[dqn_queue_s3] ep 140/160 val wait 42.8 s (best 40.3 @ 130) 482s
+[dqn_queue_s3] ep 150/160 val wait 63.4 s (best 40.3 @ 130) 508s
+[dqn_queue_s3] ep 160/160 val wait 37.6 s (best 37.6 @ 160) 533s
+done dqn_queue_s3 533s

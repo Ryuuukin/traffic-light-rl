@@ -1,0 +1,6 @@
+fixed     low:20.4 medium:26.1 peak:48.8 unbalanced:30.7 heldout:34.1 tele 0 coll 0 cons True
+lqf       low:13.9 medium:17.6 peak:88.3 unbalanced:23.4 heldout:22.6 tele 18 coll 0 cons True
+actuated  low:16.2 medium:21.9 peak:36.2 unbalanced:25.2 heldout:24.8 tele 0 coll 0 cons True
+q         low:25.5 medium:28.4 peak:57.8 unbalanced:37.2 heldout:34.1 tele 0 coll 0 cons True
+dqn       low:32.3 medium:28.3 peak:36.2 unbalanced:32.2 heldout:29.7 tele 0 coll 0 cons True
+350 episodes in 168s
