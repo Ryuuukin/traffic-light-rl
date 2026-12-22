@@ -14,5 +14,13 @@
  "sameTraffic": {
   "ok": true,
   "vehicles": 3193
+ },
+ "incidents": {
+  "ok": true,
+  "detours": 38,
+  "teleports": 0,
+  "obstacleMoved": false,
+  "droveThroughBlockedLane": 0,
+  "involved": 0
  }
 }

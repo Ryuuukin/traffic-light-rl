@@ -14,7 +14,8 @@
   "lqf",
   "actuated",
   "q",
-  "dqn"
+  "dqn",
+  "adqn"
  ],
  "runs": {
   "low_fixed": {
@@ -47,6 +48,12 @@
    "throughput": 1510.0,
    "stopsPerVeh": 0.71
   },
+  "low_adqn": {
+   "avgWait": 15.25,
+   "avgQueue": 6.89,
+   "throughput": 1510.0,
+   "stopsPerVeh": 0.72
+  },
   "medium_fixed": {
    "avgWait": 25.0,
    "avgQueue": 20.73,
@@ -76,6 +83,12 @@
    "avgQueue": 21.42,
    "throughput": 2761.0,
    "stopsPerVeh": 0.76
+  },
+  "medium_adqn": {
+   "avgWait": 18.59,
+   "avgQueue": 15.63,
+   "throughput": 2766.0,
+   "stopsPerVeh": 0.83
   },
   "peak_fixed": {
    "avgWait": 48.92,
@@ -107,6 +120,12 @@
    "throughput": 4175.0,
    "stopsPerVeh": 0.96
   },
+  "peak_adqn": {
+   "avgWait": 37.86,
+   "avgQueue": 49.02,
+   "throughput": 4177.0,
+   "stopsPerVeh": 1.13
+  },
   "unbalanced_fixed": {
    "avgWait": 32.09,
    "avgQueue": 31.61,
@@ -137,6 +156,12 @@
    "throughput": 3289.0,
    "stopsPerVeh": 0.82
   },
+  "unbalanced_adqn": {
+   "avgWait": 22.05,
+   "avgQueue": 22.32,
+   "throughput": 3284.0,
+   "stopsPerVeh": 0.92
+  },
   "heldout_fixed": {
    "avgWait": 34.36,
    "avgQueue": 34.03,
@@ -166,6 +191,12 @@
    "avgQueue": 27.42,
    "throughput": 3286.0,
    "stopsPerVeh": 0.82
+  },
+  "heldout_adqn": {
+   "avgWait": 21.17,
+   "avgQueue": 21.41,
+   "throughput": 3282.0,
+   "stopsPerVeh": 0.9
   }
  },
  "tenSeeds": {
@@ -189,6 +220,10 @@
    "avgWait": 32.32,
    "throughput": 1481.27
   },
+  "low_adqn": {
+   "avgWait": 14.98,
+   "throughput": 1489.43
+  },
   "medium_fixed": {
    "avgWait": 26.05,
    "throughput": 2667.0
@@ -208,6 +243,10 @@
   "medium_dqn": {
    "avgWait": 28.25,
    "throughput": 2671.3
+  },
+  "medium_adqn": {
+   "avgWait": 18.55,
+   "throughput": 2677.13
   },
   "peak_fixed": {
    "avgWait": 48.79,
@@ -229,6 +268,10 @@
    "avgWait": 36.22,
    "throughput": 4065.23
   },
+  "peak_adqn": {
+   "avgWait": 33.76,
+   "throughput": 4068.23
+  },
   "unbalanced_fixed": {
    "avgWait": 30.68,
    "throughput": 3171.7
@@ -249,6 +292,10 @@
    "avgWait": 32.23,
    "throughput": 3174.27
   },
+  "unbalanced_adqn": {
+   "avgWait": 22.8,
+   "throughput": 3184.07
+  },
   "heldout_fixed": {
    "avgWait": 34.07,
    "throughput": 3153.9
@@ -268,6 +315,10 @@
   "heldout_dqn": {
    "avgWait": 29.73,
    "throughput": 3157.6
+  },
+  "heldout_adqn": {
+   "avgWait": 21.07,
+   "throughput": 3170.43
   }
  }
 }

@@ -1,5 +1,12 @@
-eclipse-sumo==1.29.0
-libsumo==1.29.0
-traci==1.29.0
+# SUMO: keep all three at the same build (a mixed install fails with "libFOX ... cannot open shared object file")
+eclipse-sumo==1.29.0.1
+libsumo==1.29.0.1
+sumo-data==1.29.0.1
 sumolib==1.29.0
+traci==1.29.0
 numpy>=1.24
+# analysis, notebook demo
+scipy
+pandas
+matplotlib
+ipywidgets

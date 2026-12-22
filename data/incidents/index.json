@@ -1,0 +1,697 @@
+{
+ "scenario": "medium",
+ "seeds": [
+  10001,
+  10002,
+  10003
+ ],
+ "start": 660,
+ "length": 240,
+ "kinds": {
+  "accident": {
+   "dist": 10,
+   "start": 600,
+   "end": 2400,
+   "kind": "accident"
+  },
+  "roadworks": {
+   "dist": 0,
+   "start": 600,
+   "end": 3000,
+   "kind": "roadworks",
+   "length": 100
+  }
+ },
+ "controllers": [
+  "fixed",
+  "actuated",
+  "adqn"
+ ],
+ "recorded": [
+  "actuated",
+  "adqn"
+ ],
+ "model": "adqn_avgwait_s2.npz",
+ "lanes": {
+  "W2C_0": "Abay eastbound, bus lane",
+  "W2C_1": "Abay eastbound, straight+right",
+  "W2C_2": "Abay eastbound, straight",
+  "W2C_3": "Abay eastbound, left turn",
+  "E2C_0": "Abay westbound, bus lane",
+  "E2C_1": "Abay westbound, straight+right",
+  "E2C_2": "Abay westbound, straight",
+  "E2C_3": "Abay westbound, left turn",
+  "N2C_0": "Seifullin southbound, straight+right",
+  "N2C_1": "Seifullin southbound, straight",
+  "N2C_2": "Seifullin southbound, left turn",
+  "S2C_0": "Seifullin northbound, straight+right",
+  "S2C_1": "Seifullin northbound, straight",
+  "S2C_2": "Seifullin northbound, left turn"
+ },
+ "runs": {
+  "W2C_0_accident": {
+   "fixed": {
+    "avgWait": 26.0,
+    "p95Wait": 64.0,
+    "maxWait": 130.44,
+    "throughput": 2712.0,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 26.25,
+    "p95Wait": 75.75,
+    "maxWait": 114.91,
+    "throughput": 2720.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 20.35,
+    "p95Wait": 62.12,
+    "maxWait": 154.42,
+    "throughput": 2720.67,
+    "detours": 0.0
+   }
+  },
+  "W2C_0_roadworks": {
+   "fixed": {
+    "avgWait": 26.02,
+    "p95Wait": 64.01,
+    "maxWait": 130.77,
+    "throughput": 2712.0,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 27.47,
+    "p95Wait": 82.15,
+    "maxWait": 118.44,
+    "throughput": 2717.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 21.68,
+    "p95Wait": 66.66,
+    "maxWait": 162.19,
+    "throughput": 2723.0,
+    "detours": 0.0
+   }
+  },
+  "W2C_1_accident": {
+   "fixed": {
+    "avgWait": 46.2,
+    "p95Wait": 167.41,
+    "maxWait": 423.24,
+    "throughput": 2712.67,
+    "detours": 52.67
+   },
+   "actuated": {
+    "avgWait": 26.94,
+    "p95Wait": 75.96,
+    "maxWait": 114.91,
+    "throughput": 2719.0,
+    "detours": 51.67
+   },
+   "adqn": {
+    "avgWait": 23.79,
+    "p95Wait": 65.8,
+    "maxWait": 201.57,
+    "throughput": 2721.0,
+    "detours": 53.0
+   }
+  },
+  "W2C_1_roadworks": {
+   "fixed": {
+    "avgWait": 42.16,
+    "p95Wait": 141.0,
+    "maxWait": 317.77,
+    "throughput": 2709.67,
+    "detours": 67.33
+   },
+   "actuated": {
+    "avgWait": 28.08,
+    "p95Wait": 83.3,
+    "maxWait": 116.17,
+    "throughput": 2715.67,
+    "detours": 66.33
+   },
+   "adqn": {
+    "avgWait": 33.17,
+    "p95Wait": 99.62,
+    "maxWait": 225.87,
+    "throughput": 2722.33,
+    "detours": 67.33
+   }
+  },
+  "W2C_2_accident": {
+   "fixed": {
+    "avgWait": 44.25,
+    "p95Wait": 164.34,
+    "maxWait": 316.48,
+    "throughput": 2712.33,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 64.77,
+    "p95Wait": 243.66,
+    "maxWait": 604.51,
+    "throughput": 2720.67,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 44.35,
+    "p95Wait": 139.12,
+    "maxWait": 614.77,
+    "throughput": 2707.67,
+    "detours": 0.0
+   }
+  },
+  "W2C_2_roadworks": {
+   "fixed": {
+    "avgWait": 88.2,
+    "p95Wait": 329.97,
+    "maxWait": 1464.65,
+    "throughput": 2651.67,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 29.15,
+    "p95Wait": 83.01,
+    "maxWait": 119.64,
+    "throughput": 2717.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 62.27,
+    "p95Wait": 176.2,
+    "maxWait": 1085.43,
+    "throughput": 2701.33,
+    "detours": 0.0
+   }
+  },
+  "W2C_3_accident": {
+   "fixed": {
+    "avgWait": 25.82,
+    "p95Wait": 63.49,
+    "maxWait": 129.66,
+    "throughput": 2712.0,
+    "detours": 60.67
+   },
+   "actuated": {
+    "avgWait": 36.41,
+    "p95Wait": 104.61,
+    "maxWait": 157.38,
+    "throughput": 2718.0,
+    "detours": 59.0
+   },
+   "adqn": {
+    "avgWait": 26.5,
+    "p95Wait": 77.22,
+    "maxWait": 270.92,
+    "throughput": 2722.33,
+    "detours": 59.67
+   }
+  },
+  "W2C_3_roadworks": {
+   "fixed": {
+    "avgWait": 25.79,
+    "p95Wait": 63.33,
+    "maxWait": 130.32,
+    "throughput": 2712.33,
+    "detours": 78.0
+   },
+   "actuated": {
+    "avgWait": 42.01,
+    "p95Wait": 110.72,
+    "maxWait": 157.38,
+    "throughput": 2721.33,
+    "detours": 76.33
+   },
+   "adqn": {
+    "avgWait": 30.19,
+    "p95Wait": 89.59,
+    "maxWait": 272.57,
+    "throughput": 2719.67,
+    "detours": 75.0
+   }
+  },
+  "E2C_0_accident": {
+   "fixed": {
+    "avgWait": 26.05,
+    "p95Wait": 64.09,
+    "maxWait": 130.44,
+    "throughput": 2712.67,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 26.3,
+    "p95Wait": 75.62,
+    "maxWait": 116.2,
+    "throughput": 2719.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 20.99,
+    "p95Wait": 60.97,
+    "maxWait": 203.61,
+    "throughput": 2725.33,
+    "detours": 0.0
+   }
+  },
+  "E2C_0_roadworks": {
+   "fixed": {
+    "avgWait": 26.05,
+    "p95Wait": 64.04,
+    "maxWait": 130.44,
+    "throughput": 2712.0,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 27.54,
+    "p95Wait": 82.41,
+    "maxWait": 118.78,
+    "throughput": 2719.33,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 22.83,
+    "p95Wait": 69.35,
+    "maxWait": 202.36,
+    "throughput": 2723.67,
+    "detours": 0.0
+   }
+  },
+  "E2C_1_accident": {
+   "fixed": {
+    "avgWait": 39.51,
+    "p95Wait": 128.01,
+    "maxWait": 304.67,
+    "throughput": 2712.33,
+    "detours": 48.0
+   },
+   "actuated": {
+    "avgWait": 26.65,
+    "p95Wait": 76.08,
+    "maxWait": 116.2,
+    "throughput": 2717.33,
+    "detours": 47.0
+   },
+   "adqn": {
+    "avgWait": 22.99,
+    "p95Wait": 67.31,
+    "maxWait": 183.76,
+    "throughput": 2726.67,
+    "detours": 48.0
+   }
+  },
+  "E2C_1_roadworks": {
+   "fixed": {
+    "avgWait": 38.98,
+    "p95Wait": 121.54,
+    "maxWait": 258.54,
+    "throughput": 2706.67,
+    "detours": 66.33
+   },
+   "actuated": {
+    "avgWait": 27.69,
+    "p95Wait": 82.98,
+    "maxWait": 115.86,
+    "throughput": 2713.33,
+    "detours": 66.0
+   },
+   "adqn": {
+    "avgWait": 26.13,
+    "p95Wait": 73.0,
+    "maxWait": 208.63,
+    "throughput": 2720.0,
+    "detours": 66.67
+   }
+  },
+  "E2C_2_accident": {
+   "fixed": {
+    "avgWait": 38.54,
+    "p95Wait": 128.01,
+    "maxWait": 274.15,
+    "throughput": 2712.33,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 58.32,
+    "p95Wait": 194.05,
+    "maxWait": 614.08,
+    "throughput": 2717.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 36.94,
+    "p95Wait": 127.03,
+    "maxWait": 457.47,
+    "throughput": 2722.0,
+    "detours": 0.0
+   }
+  },
+  "E2C_2_roadworks": {
+   "fixed": {
+    "avgWait": 74.24,
+    "p95Wait": 272.2,
+    "maxWait": 1262.27,
+    "throughput": 2659.33,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 28.12,
+    "p95Wait": 81.95,
+    "maxWait": 115.3,
+    "throughput": 2718.33,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 29.65,
+    "p95Wait": 83.37,
+    "maxWait": 281.19,
+    "throughput": 2723.0,
+    "detours": 0.0
+   }
+  },
+  "E2C_3_accident": {
+   "fixed": {
+    "avgWait": 25.7,
+    "p95Wait": 63.26,
+    "maxWait": 130.44,
+    "throughput": 2712.67,
+    "detours": 59.0
+   },
+   "actuated": {
+    "avgWait": 36.04,
+    "p95Wait": 102.8,
+    "maxWait": 155.6,
+    "throughput": 2723.33,
+    "detours": 58.0
+   },
+   "adqn": {
+    "avgWait": 21.36,
+    "p95Wait": 61.52,
+    "maxWait": 230.03,
+    "throughput": 2721.0,
+    "detours": 58.67
+   }
+  },
+  "E2C_3_roadworks": {
+   "fixed": {
+    "avgWait": 25.6,
+    "p95Wait": 62.98,
+    "maxWait": 130.44,
+    "throughput": 2712.33,
+    "detours": 80.33
+   },
+   "actuated": {
+    "avgWait": 41.37,
+    "p95Wait": 108.4,
+    "maxWait": 151.2,
+    "throughput": 2724.67,
+    "detours": 79.33
+   },
+   "adqn": {
+    "avgWait": 24.03,
+    "p95Wait": 68.54,
+    "maxWait": 215.74,
+    "throughput": 2722.33,
+    "detours": 79.0
+   }
+  },
+  "N2C_0_accident": {
+   "fixed": {
+    "avgWait": 33.7,
+    "p95Wait": 103.52,
+    "maxWait": 276.09,
+    "throughput": 2711.67,
+    "detours": 43.33
+   },
+   "actuated": {
+    "avgWait": 30.33,
+    "p95Wait": 85.91,
+    "maxWait": 134.83,
+    "throughput": 2721.33,
+    "detours": 44.33
+   },
+   "adqn": {
+    "avgWait": 20.37,
+    "p95Wait": 57.31,
+    "maxWait": 131.05,
+    "throughput": 2724.33,
+    "detours": 44.0
+   }
+  },
+  "N2C_0_roadworks": {
+   "fixed": {
+    "avgWait": 36.03,
+    "p95Wait": 118.56,
+    "maxWait": 236.74,
+    "throughput": 2710.67,
+    "detours": 58.67
+   },
+   "actuated": {
+    "avgWait": 32.49,
+    "p95Wait": 89.64,
+    "maxWait": 132.33,
+    "throughput": 2719.33,
+    "detours": 59.0
+   },
+   "adqn": {
+    "avgWait": 34.94,
+    "p95Wait": 112.3,
+    "maxWait": 217.53,
+    "throughput": 2725.0,
+    "detours": 60.33
+   }
+  },
+  "N2C_1_accident": {
+   "fixed": {
+    "avgWait": 28.15,
+    "p95Wait": 67.86,
+    "maxWait": 162.36,
+    "throughput": 2712.67,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 45.18,
+    "p95Wait": 137.75,
+    "maxWait": 498.62,
+    "throughput": 2713.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 29.3,
+    "p95Wait": 90.46,
+    "maxWait": 312.14,
+    "throughput": 2721.33,
+    "detours": 0.0
+   }
+  },
+  "N2C_1_roadworks": {
+   "fixed": {
+    "avgWait": 43.84,
+    "p95Wait": 182.9,
+    "maxWait": 366.7,
+    "throughput": 2708.33,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 32.71,
+    "p95Wait": 90.22,
+    "maxWait": 138.29,
+    "throughput": 2716.0,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 30.8,
+    "p95Wait": 97.37,
+    "maxWait": 249.64,
+    "throughput": 2718.67,
+    "detours": 0.0
+   }
+  },
+  "N2C_2_accident": {
+   "fixed": {
+    "avgWait": 25.89,
+    "p95Wait": 63.77,
+    "maxWait": 130.77,
+    "throughput": 2712.33,
+    "detours": 38.0
+   },
+   "actuated": {
+    "avgWait": 39.02,
+    "p95Wait": 111.83,
+    "maxWait": 158.82,
+    "throughput": 2714.67,
+    "detours": 38.0
+   },
+   "adqn": {
+    "avgWait": 22.9,
+    "p95Wait": 69.77,
+    "maxWait": 325.75,
+    "throughput": 2723.67,
+    "detours": 38.0
+   }
+  },
+  "N2C_2_roadworks": {
+   "fixed": {
+    "avgWait": 25.89,
+    "p95Wait": 63.77,
+    "maxWait": 130.77,
+    "throughput": 2712.0,
+    "detours": 51.33
+   },
+   "actuated": {
+    "avgWait": 44.08,
+    "p95Wait": 115.96,
+    "maxWait": 158.38,
+    "throughput": 2714.67,
+    "detours": 51.67
+   },
+   "adqn": {
+    "avgWait": 22.83,
+    "p95Wait": 75.12,
+    "maxWait": 358.47,
+    "throughput": 2718.33,
+    "detours": 51.33
+   }
+  },
+  "S2C_0_accident": {
+   "fixed": {
+    "avgWait": 32.15,
+    "p95Wait": 90.72,
+    "maxWait": 251.26,
+    "throughput": 2712.33,
+    "detours": 39.0
+   },
+   "actuated": {
+    "avgWait": 30.04,
+    "p95Wait": 85.35,
+    "maxWait": 133.6,
+    "throughput": 2716.67,
+    "detours": 38.67
+   },
+   "adqn": {
+    "avgWait": 19.59,
+    "p95Wait": 52.75,
+    "maxWait": 126.74,
+    "throughput": 2718.0,
+    "detours": 40.0
+   }
+  },
+  "S2C_0_roadworks": {
+   "fixed": {
+    "avgWait": 33.29,
+    "p95Wait": 96.26,
+    "maxWait": 227.57,
+    "throughput": 2710.67,
+    "detours": 47.0
+   },
+   "actuated": {
+    "avgWait": 32.74,
+    "p95Wait": 90.63,
+    "maxWait": 141.56,
+    "throughput": 2718.33,
+    "detours": 48.0
+   },
+   "adqn": {
+    "avgWait": 32.6,
+    "p95Wait": 88.26,
+    "maxWait": 185.45,
+    "throughput": 2724.33,
+    "detours": 47.0
+   }
+  },
+  "S2C_1_accident": {
+   "fixed": {
+    "avgWait": 29.0,
+    "p95Wait": 69.77,
+    "maxWait": 197.8,
+    "throughput": 2712.33,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 44.55,
+    "p95Wait": 138.46,
+    "maxWait": 390.88,
+    "throughput": 2713.33,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 24.4,
+    "p95Wait": 76.28,
+    "maxWait": 260.28,
+    "throughput": 2725.0,
+    "detours": 0.0
+   }
+  },
+  "S2C_1_roadworks": {
+   "fixed": {
+    "avgWait": 41.24,
+    "p95Wait": 161.6,
+    "maxWait": 550.76,
+    "throughput": 2712.33,
+    "detours": 0.0
+   },
+   "actuated": {
+    "avgWait": 32.76,
+    "p95Wait": 90.72,
+    "maxWait": 138.67,
+    "throughput": 2719.33,
+    "detours": 0.0
+   },
+   "adqn": {
+    "avgWait": 32.06,
+    "p95Wait": 114.67,
+    "maxWait": 279.02,
+    "throughput": 2728.33,
+    "detours": 0.0
+   }
+  },
+  "S2C_2_accident": {
+   "fixed": {
+    "avgWait": 25.95,
+    "p95Wait": 63.86,
+    "maxWait": 100.35,
+    "throughput": 2712.33,
+    "detours": 36.67
+   },
+   "actuated": {
+    "avgWait": 38.44,
+    "p95Wait": 109.54,
+    "maxWait": 150.61,
+    "throughput": 2715.0,
+    "detours": 36.67
+   },
+   "adqn": {
+    "avgWait": 28.59,
+    "p95Wait": 103.5,
+    "maxWait": 468.9,
+    "throughput": 2727.33,
+    "detours": 36.67
+   }
+  },
+  "S2C_2_roadworks": {
+   "fixed": {
+    "avgWait": 25.88,
+    "p95Wait": 63.76,
+    "maxWait": 100.02,
+    "throughput": 2712.67,
+    "detours": 47.0
+   },
+   "actuated": {
+    "avgWait": 43.73,
+    "p95Wait": 114.75,
+    "maxWait": 152.06,
+    "throughput": 2715.33,
+    "detours": 47.0
+   },
+   "adqn": {
+    "avgWait": 30.17,
+    "p95Wait": 108.19,
+    "maxWait": 460.77,
+    "throughput": 2721.67,
+    "detours": 47.67
+   }
+  }
+ }
+}

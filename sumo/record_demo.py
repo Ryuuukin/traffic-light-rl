@@ -12,14 +12,16 @@ import json, os
 import demand
 import env as E
 from env import SumoEnv
-from evaluate import make_controller
+from evaluate import make_controller, needs_rich, DEMO_MODEL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 OUT = os.path.join(HERE, "..", "data", "replays")
 SEED, START, LENGTH = 10001, 900, 300
 CONTROLLERS = {"fixed": None, "lqf": None, "actuated": None,
-               "q": os.path.join(RES, "qw_queue_s1.npz"), "dqn": os.path.join(RES, "dqn_queue_s1.npz")}
+               "q": os.path.join(RES, "qw_queue_s1.npz"), "dqn": os.path.join(RES, "dqn_queue_s1.npz"),
+               "adqn": os.path.join(RES, DEMO_MODEL)}
+BENCH_KEY = {"adqn": "adqn_avgwait"}      # controller -> group name in benchmark_v2.json
 
 
 def record(key, model, scenario):
@@ -38,7 +40,7 @@ def record(key, model, scenario):
             signals.append(env.tc.trafficlight.getRedYellowGreenState(E.TLS))
             queues.append(env.total_queue())
 
-    env = SumoEnv(scenario, SEED, record=rec, tripinfo=True)
+    env = SumoEnv(scenario, SEED, record=rec, tripinfo=True, rich=needs_rich(key))
     ctl = make_controller(key, model, scenario)
     env.reset()
     while not env.done():
@@ -51,7 +53,7 @@ def record(key, model, scenario):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    bench = json.load(open(os.path.join(RES, "benchmark.json")))
+    bench = json.load(open(os.path.join(RES, "benchmark_v2.json")))
     index = {"seed": SEED, "start": START, "length": LENGTH, "scenarios": {}, "controllers": list(CONTROLLERS),
              "runs": {}, "tenSeeds": {}}
     for sc in demand.EVAL_SCENARIOS:
@@ -61,7 +63,7 @@ def main():
             with open(os.path.join(OUT, f"{sc}_{key}.json"), "w") as f:
                 json.dump({k: r[k] for k in ("frames", "signals", "queues")}, f, separators=(",", ":"))
             index["runs"][f"{sc}_{key}"] = r["metrics"]
-            index["tenSeeds"][f"{sc}_{key}"] = {m: round(bench["controllers"][key]["results"][sc][m]["mean"], 2)
+            index["tenSeeds"][f"{sc}_{key}"] = {m: round(bench["controllers"][BENCH_KEY.get(key, key)]["results"][sc][m]["mean"], 2)
                                                 for m in ("avgWait", "throughput")}
             print(sc, key, r["metrics"], flush=True)
     with open(os.path.join(OUT, "index.json"), "w") as f:

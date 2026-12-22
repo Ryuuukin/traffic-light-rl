@@ -1,0 +1,21 @@
+[adqn_queue_s1] ep 20/400 val wait 91.5 s (best 91.5 @ 20) 96s
+[adqn_queue_s1] ep 40/400 val wait 105.4 s (best 91.5 @ 20) 181s
+[adqn_queue_s1] ep 60/400 val wait 72.9 s (best 72.9 @ 60) 266s
+[adqn_queue_s1] ep 80/400 val wait 56.3 s (best 56.3 @ 80) 345s
+[adqn_queue_s1] ep 100/400 val wait 54.3 s (best 54.3 @ 100) 418s
+[adqn_queue_s1] ep 120/400 val wait 65.6 s (best 54.3 @ 100) 497s
+[adqn_queue_s1] ep 140/400 val wait 88.8 s (best 54.3 @ 100) 571s
+[adqn_queue_s1] ep 160/400 val wait 52.3 s (best 52.3 @ 160) 630s
+[adqn_queue_s1] ep 180/400 val wait 90.8 s (best 52.3 @ 160) 695s
+[adqn_queue_s1] ep 200/400 val wait 72.0 s (best 52.3 @ 160) 757s
+[adqn_queue_s1] ep 220/400 val wait 43.9 s (best 43.9 @ 220) 819s
+[adqn_queue_s1] ep 240/400 val wait 125.2 s (best 43.9 @ 220) 891s
+[adqn_queue_s1] ep 260/400 val wait 39.3 s (best 39.3 @ 260) 947s
+[adqn_queue_s1] ep 280/400 val wait 64.0 s (best 39.3 @ 260) 1013s
+[adqn_queue_s1] ep 300/400 val wait 35.8 s (best 35.8 @ 300) 1078s
+[adqn_queue_s1] ep 320/400 val wait 31.1 s (best 31.1 @ 320) 1142s
+[adqn_queue_s1] ep 340/400 val wait 27.2 s (best 27.2 @ 340) 1201s
+[adqn_queue_s1] ep 360/400 val wait 27.8 s (best 27.2 @ 340) 1258s
+[adqn_queue_s1] ep 380/400 val wait 27.3 s (best 27.2 @ 340) 1306s
+[adqn_queue_s1] ep 400/400 val wait 30.2 s (best 27.2 @ 340) 1370s
+done adqn_queue_s1 1370s

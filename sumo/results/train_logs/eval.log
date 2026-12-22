@@ -1,0 +1,12 @@
+2420 episodes ...
+fixed         low:20.4 medium:26.1 peak:48.8 unbalanced:30.7 heldout:34.1 surge:36.0 ramp:29.4 inc_accident:30.5 inc_leftworks:60.4 inc_merge:30.7 inc_double:68.1 | normal:32.0 tempo:32.7 incidents:47.4 all:37.7
+lqf           low:13.9 medium:17.6 peak:88.3 unbalanced:23.4 heldout:22.6 surge:30.5 ramp:26.9 inc_accident:20.7 inc_leftworks:102.1 inc_merge:23.6 inc_double:79.5 | normal:33.2 tempo:28.7 incidents:56.5 all:40.8
+actuated      low:16.2 medium:21.9 peak:36.2 unbalanced:25.2 heldout:24.8 surge:25.4 ramp:25.8 inc_accident:50.2 inc_leftworks:148.1 inc_merge:25.2 inc_double:43.6 | normal:24.8 tempo:25.6 incidents:66.8 all:40.2
+q             low:25.5 medium:28.4 peak:57.8 unbalanced:37.2 heldout:34.1 surge:36.3 ramp:33.1 inc_accident:41.7 inc_leftworks:64.7 inc_merge:49.3 inc_double:59.4 | normal:36.6 tempo:34.7 incidents:53.8 all:42.5
+dqn           low:32.3 medium:28.3 peak:36.2 unbalanced:32.2 heldout:29.7 surge:31.5 ramp:30.6 inc_accident:41.7 inc_leftworks:39.0 inc_merge:33.4 inc_double:46.5 | normal:31.7 tempo:31.0 incidents:40.2 all:34.7
+dqn_wait      low:32.7 medium:30.1 peak:49.9 unbalanced:34.9 heldout:34.9 surge:37.3 ramp:33.3 inc_accident:36.5 inc_leftworks:48.2 inc_merge:36.8 inc_double:52.7 | normal:36.5 tempo:35.3 incidents:43.6 all:38.8
+adqn_queue    low:19.2 medium:18.8 peak:36.0 unbalanced:40.3 heldout:22.3 surge:24.3 ramp:23.1 inc_accident:49.2 inc_leftworks:84.1 inc_merge:38.8 inc_double:49.8 | normal:27.3 tempo:23.7 incidents:55.5 all:36.9
+adqn_wait     low:27.3 medium:22.6 peak:34.6 unbalanced:26.3 heldout:24.6 surge:27.7 ramp:26.9 inc_accident:52.9 inc_leftworks:53.6 inc_merge:26.7 inc_double:49.3 | normal:27.1 tempo:27.3 incidents:45.6 all:33.9
+adqn_avgwait  low:15.0 medium:18.5 peak:33.8 unbalanced:22.8 heldout:21.1 surge:23.0 ramp:22.6 inc_accident:56.6 inc_leftworks:48.0 inc_merge:22.9 inc_double:53.6 | normal:22.2 tempo:22.8 incidents:45.3 all:30.7
+adqn_norand   low:14.6 medium:17.7 peak:33.4 unbalanced:21.0 heldout:20.3 surge:22.8 ramp:22.0 inc_accident:37.9 inc_leftworks:62.0 inc_merge:21.5 inc_double:46.8 | normal:21.4 tempo:22.4 incidents:42.1 all:29.1
+2420 episodes in 712s

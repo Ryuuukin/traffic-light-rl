@@ -4,6 +4,9 @@
   3. Same seed gives every controller identical planned departures
   4. Vehicle conservation, no collisions, no teleports (checked on the benchmark runs)
   5. Fixed-time gives plausible peak-hour queues (no gridlock)
+  6. Incidents: the obstacle stays put (never teleported), nobody drives through a lane
+     blocked at the stop line, drivers detour when their only turn lane is blocked, and
+     every vehicle is accounted for (departed = arrived + still in network + involved)
 """
 import json, os, sys
 import xml.etree.ElementTree as ET
@@ -46,8 +49,30 @@ def same_traffic():
     return {"ok": a == b, "vehicles": len(a)}
 
 
+def incident_checks():
+    from incidents import Incident
+    inc = Incident("W2C_3", 0, 300, 1500, "roadworks", 100)
+    env = SumoEnv("medium", 7, 1800, tripinfo=True, incidents=[inc]); env.reset()
+    ctl, through, moved = C.Actuated(), set(), False
+    while not env.done():
+        t = env.next_with_demand() if env.forced_switch() else (ctl.act(env) if env.can_decide() else None)
+        env.step(t)
+        if "obs_0" in env.incidents.active.values():
+            v = env.tc.vehicle
+            moved |= abs(v.getLanePosition("obs_0") - inc.front) > 1.0
+            for x in env.tc.lane.getLastStepVehicleIDs(inc.lane):   # nobody inside the dug-up zone
+                if not x.startswith("obs_") and v.getLanePosition(x) - v.getLength(x) > inc.back + 0.5:
+                    through.add(x)
+    m = env.finish()
+    ok = (not moved and not through and m["teleports"] == 0 and m["detours"] > 0 and
+          m["departed"] == m["arrived"] + m["inNetwork"] + m["involved"])
+    return {"ok": ok, "detours": m["detours"], "teleports": m["teleports"], "obstacleMoved": moved,
+            "droveThroughBlockedLane": len(through), "involved": m["involved"]}
+
+
 def main():
-    out = {"zeroDemand": zero_demand(), "saturation": saturation_flow(), "sameTraffic": same_traffic()}
+    out = {"zeroDemand": zero_demand(), "saturation": saturation_flow(), "sameTraffic": same_traffic(),
+           "incidents": incident_checks()}
     print(json.dumps(out, indent=1))
     with open(os.path.join(HERE, "results", "validation_model.json"), "w") as f:
         json.dump(out, f, indent=1)
