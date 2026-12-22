@@ -3,14 +3,15 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  const COLORS = { fixed: '#4b93e0', lqf: '#c76ba8', actuated: '#d9822a', q: '#1fae96', dqn: '#9479ec' };
-  const NAMES = { fixed: 'Fixed-time', lqf: 'Longest queue', actuated: 'Actuated', q: 'Q-learning', dqn: 'DQN' };
+  const COLORS = { fixed: '#4b93e0', lqf: '#c76ba8', actuated: '#d9822a', q: '#1fae96', dqn: '#9479ec', adqn: '#2ed3b7' };
+  const NAMES = { fixed: 'Fixed-time', lqf: 'Longest queue', actuated: 'Actuated', q: 'Q-learning', dqn: 'DQN', adqn: 'Adaptive DQN' };
   const DESC = {
     fixed: 'Fixed cycle from Webster’s method',
     lqf: 'Rule: green to the longest queue',
     actuated: 'Rule: keep green while cars arrive',
     q: 'RL agent: table with 3,072 states',
-    dqn: 'RL agent: neural network'
+    dqn: 'RL agent: neural network (keep / next phase)',
+    adqn: 'RL agent: picks any phase, sees waiting times, traffic tempo and blocked lanes'
   };
   const SCEN = ['low', 'medium', 'peak', 'unbalanced', 'heldout'];
   const SHORT = { low: 'Off-peak', medium: 'Medium', peak: 'Peak hour', unbalanced: 'Unbalanced', heldout: 'Shifting rush' };

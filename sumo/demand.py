@@ -31,11 +31,34 @@ SCENARIOS = {
     # never used in training: Abay rush fades while Seifullin rush builds up
     "heldout":    {"name": "Held-out: shifting rush hour", "f": lambda x: (1.1 - 0.7 * x, 0.4 + 0.8 * x)},
 }
+# tempo tests (never used in training): sudden surge, and a gradual build-up to rush hour
+SCENARIOS["surge"] = {"name": "Sudden surge on Abay (min 20-35)",
+                      "f": lambda x: (1.25, 0.75) if 0.33 <= x < 0.59 else (0.5, 0.5)}
+SCENARIOS["ramp"] = {"name": "Build-up: quiet to rush hour",
+                     "f": lambda x: (0.25 + 0.9 * x, 0.25 + 0.8 * x)}
 # test-only scenarios (validation checks)
 SCENARIOS["empty"] = {"name": "No traffic", "f": lambda x: (0.0, 0.0)}
 SCENARIOS["saturation"] = {"name": "Saturation test", "f": lambda x: (3.0, 0.0)}
 TRAIN_SCENARIOS = ["low", "medium", "peak", "unbalanced"]
 EVAL_SCENARIOS = ["low", "medium", "peak", "unbalanced", "heldout"]
+TEMPO_SCENARIOS = ["surge", "ramp"]
+
+
+def random_profile(rng):
+    """Random demand profile for domain-randomised training: constant, ramp, surge or
+    shifting rush, with random Abay / Seifullin levels. Returns f(x) -> (abay, seif)."""
+    kind = rng.choice(["const", "ramp", "surge", "shift"])
+    a0, s0 = rng.uniform(0.2, 1.2, 2)
+    a1, s1 = rng.uniform(0.2, 1.2, 2)
+    if kind == "const":
+        return lambda x: (a0, s0)
+    if kind == "ramp" or kind == "shift":
+        return lambda x: (a0 + (a1 - a0) * x, s0 + (s1 - s0) * x)
+    b, e = sorted(rng.uniform(0, 1, 2))
+    e = max(e, b + 0.15)
+    k = rng.uniform(1.4, 2.2)
+    ka, ks = [(k, 1.0), (1.0, k), (k, k)][int(rng.integers(3))]
+    return lambda x: (min(1.4, a0 * ka), min(1.4, s0 * ks)) if b <= x < e else (a0, s0)
 
 
 def mean_flows(scenario, horizon=3600, slices=12):
@@ -50,13 +73,18 @@ def mean_flows(scenario, horizon=3600, slices=12):
     return out
 
 
-def route_file(scenario, horizon=3600, slices=12):
-    """Write (once) and return the .rou.xml for a scenario."""
+def route_file(scenario, horizon=3600, slices=12, profile=None, seed=None):
+    """Write (once) and return the .rou.xml for a scenario.
+    With `profile` (a function x -> (abay, seifullin)) a fresh file is written."""
     os.makedirs(ROUTE_DIR, exist_ok=True)
-    path = os.path.join(ROUTE_DIR, f"{scenario}_{horizon}.rou.xml")
-    if os.path.exists(path):
-        return path
-    f = SCENARIOS[scenario]["f"]
+    if profile is None:
+        path = os.path.join(ROUTE_DIR, f"{scenario}_{horizon}.rou.xml")
+        if os.path.exists(path):
+            return path
+        f = SCENARIOS[scenario]["f"]
+    else:
+        path = os.path.join(ROUTE_DIR, f"custom_{scenario}_{os.getpid()}.rou.xml")
+        f = profile
     lines = ['<routes>',
              '  <vType id="car" vClass="passenger" length="4.5" minGap="2.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="16.67"/>',
              '  <vType id="bus" vClass="bus" length="12" minGap="3" accel="1.2" decel="4.0" sigma="0.5" maxSpeed="16.67" color="0,0.6,1"/>']

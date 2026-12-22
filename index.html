@@ -16,7 +16,7 @@
 <nav class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><span class="lamp"><i style="background:#f26b6b"></i><i style="background:#fdb05a"></i><i style="background:#4cdb94"></i></span>Traffic Light RL</a>
-    <div class="nav-links"><a href="#sumo">SUMO replay</a><a href="#how">How it works</a><a href="#demo">Try it yourself</a></div>
+    <div class="nav-links"><a href="#sumo">SUMO replay</a><a href="#incidents">Incident lab</a><a href="#how">How it works</a><a href="#demo">Try it yourself</a></div>
   </div>
 </nav>
 
@@ -24,7 +24,7 @@
   <div class="wrap">
     <div class="kicker">SIS team project · Live demo</div>
     <h1>Smart traffic lights at Abay × Seifullin</h1>
-    <p class="lead">Five signal controllers, two of them reinforcement-learning agents, run on the same traffic at one of Almaty’s busiest intersections, simulated vehicle by vehicle in SUMO.</p>
+    <p class="lead">Six signal controllers, three of them reinforcement-learning agents, run on the same traffic at one of Almaty’s busiest intersections, simulated vehicle by vehicle in SUMO. New: put a car crash or road works on any lane and see who copes.</p>
     <div class="team">Omar Zhaniya · Kineshova Aruzhan</div>
   </div>
 </header>
@@ -57,7 +57,43 @@
     </div>
     <div class="spark-wrap"><div class="ctl-label">Vehicles waiting, both sides</div><canvas id="spark" aria-label="Number of waiting vehicles over the five minutes for both controllers"></canvas></div>
     <div class="key"><span><i style="background:#fdb05a"></i>stopped</span><span><i style="background:#d6dee9"></i>moving</span><span><i style="background:#7fb2ff"></i>bus</span><span><i style="background:#33405e"></i>bus lane</span><span><i style="background:#4cdb94"></i>signal at stop line</span></div>
-    <p class="fine">Recorded from SUMO: minutes 15–20 of a simulated hour, test seed 10001, identical vehicles on both sides. Hour figures are for this seed; the “10 test seeds” figure is the benchmark average. RL agents: Q-learning with queue levels 0 / 1–5 / 6–15 / 16+, DQN training run 1.</p>
+    <p class="fine">Recorded from SUMO: minutes 15–20 of a simulated hour, test seed 10001, identical vehicles on both sides. Hour figures are for this seed; the “10 test seeds” figure is the benchmark average. RL agents: Q-learning with queue levels 0 / 1–5 / 6–15 / 16+, DQN training run 1, Adaptive DQN training run 2 (best validation score of three).</p>
+  </div>
+</section>
+
+<!-- INCIDENT LAB -->
+<section class="block" id="incidents">
+  <div class="wrap">
+    <div class="kicker">Incident lab</div>
+    <h2>Crash a car or dig up a lane, then watch</h2>
+    <div class="rule"></div>
+    <p class="intro"><b>Click any approach lane</b> in either picture to put the incident there. Drivers change lanes to get around it; if the only lane for their turn is blocked, they go straight instead (a detour). The controllers are not told where the incident is: they only see their detectors, like at a real junction. Left: classic vehicle-actuated control. Right: the Adaptive DQN, trained with the average-waiting-time reward on randomised traffic with random incidents.</p>
+    <div class="controls-bar">
+      <div><div class="ctl-label">Incident</div><div class="seg-row" id="incKind" role="group" aria-label="Incident type"><button data-k="accident" aria-pressed="true">Car crash</button><button data-k="roadworks">Road works (lane dug up)</button></div></div>
+      <div><div class="ctl-label">Lane</div><select id="incLane" aria-label="Lane"></select></div>
+    </div>
+    <p class="side-desc" id="incWhat"></p>
+    <div id="incStage" class="stage-grid">
+      <div class="side">
+        <header><span class="dot" style="background:#d9822a"></span><b>Actuated</b><small>waiting now <b id="incNowL">–</b></small></header>
+        <canvas id="incCvL" aria-label="SUMO recording with the incident, Actuated"></canvas>
+        <dl class="kpis"><div><dt>Avg wait, hour</dt><dd id="incWaitL">–</dd></div><div><dt>95% of drivers wait less than</dt><dd id="incP95L">–</dd></div><div><dt>Vehicles / h</dt><dd id="incThrL">–</dd></div><div><dt>Detours</dt><dd id="incDetL">–</dd></div></dl>
+      </div>
+      <div class="side">
+        <header><span class="dot" style="background:#2ed3b7"></span><b>Adaptive DQN</b><small>waiting now <b id="incNowR">–</b></small></header>
+        <canvas id="incCvR" aria-label="SUMO recording with the incident, Adaptive DQN"></canvas>
+        <dl class="kpis"><div><dt>Avg wait, hour</dt><dd id="incWaitR">–</dd></div><div><dt>95% of drivers wait less than</dt><dd id="incP95R">–</dd></div><div><dt>Vehicles / h</dt><dd id="incThrR">–</dd></div><div><dt>Detours</dt><dd id="incDetR">–</dd></div></dl>
+      </div>
+    </div>
+    <p class="verdict" id="incVerdict"></p>
+    <div class="player">
+      <button class="btn sm" id="incPlay">Pause</button>
+      <div class="speed" id="incSpeed" role="group" aria-label="Playback speed"><button data-s="1">1×</button><button data-s="4" aria-pressed="true">4×</button><button data-s="10">10×</button></div>
+      <input type="range" id="incSeek" min="0" max="239" value="0" aria-label="Position in the recording">
+      <span class="clock" id="incClock">11:00</span>
+    </div>
+    <div class="key"><span><i style="background:#ff3b3b"></i>crash</span><span><i style="background:#ff9f1a"></i>road works</span><span><i style="background:#fdb05a"></i>stopped</span><span><i style="background:#d6dee9"></i>moving</span><span><i style="background:#7fb2ff"></i>bus</span></div>
+    <p class="fine">Medium traffic, recorded minutes 11–15 (the incident starts at minute 10), test seed 10001, identical vehicles on both sides. Hour figures average test seeds 10001–10003. To place an incident at any distance and time, use the Colab notebook <code>demo_incidents.ipynb</code> or <code>sumo/demo_live.py</code> with the SUMO GUI.</p>
   </div>
 </section>
 
@@ -67,9 +103,9 @@
     <h2>Observe, act, learn — every second</h2>
     <div class="rule"></div>
     <div class="cards">
-      <div class="card accent" style="--c:#5aa7f5"><h3>Observe</h3><p>Lane detectors count the queue on all 14 approach lanes; the agent also knows the current phase and how long it has been green.</p></div>
-      <div class="card accent" style="--c:var(--amber)"><h3>Act</h3><p>Keep the green phase, or move to the next phase that has waiting cars. Minimum green 10 s, maximum 60 s, yellow + all-red on every change.</p></div>
-      <div class="card accent" style="--c:var(--green)"><h3>Learn</h3><p>Reward = minus the number of waiting vehicles. Over hundreds of simulated hours the agent learns which choice keeps queues short.</p></div>
+      <div class="card accent" style="--c:#5aa7f5"><h3>Observe</h3><p>Lane detectors count the queue on all 14 approach lanes; the agent also knows the current phase and how long it has been green. The Adaptive DQN also sees how long cars have waited, the traffic tempo (arrivals over 30 s vs 5 min) and lanes where nobody moves on green.</p></div>
+      <div class="card accent" style="--c:var(--amber)"><h3>Act</h3><p>Q-learning and DQN: keep the green phase or move to the next phase with waiting cars. Adaptive DQN: pick any phase with waiting cars. Minimum green 10 s, maximum 60 s, yellow + all-red on every change.</p></div>
+      <div class="card accent" style="--c:var(--green)"><h3>Learn</h3><p>Reward = minus the number of waiting vehicles (Q-learning, DQN) or minus the average waiting time of the cars on the approaches (Adaptive DQN, trained on random traffic with random crashes and road works).</p></div>
     </div>
   </div>
 </section>
@@ -181,5 +217,6 @@
 <script src="js/charts.js"></script>
 <script src="js/app.js"></script>
 <script src="js/replay.js"></script>
+<script src="js/incidents.js"></script>
 </body>
 </html>
